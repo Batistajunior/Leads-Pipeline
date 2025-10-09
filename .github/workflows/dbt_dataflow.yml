@@ -1,0 +1,38 @@
+name: CI/CD - Leads Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+
+      - name: 🐍 Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 📦 Install dependencies
+        run: |
+          pip install dbt-bigquery apache-beam[gcp] google-cloud-bigquery google-cloud-pubsub
+
+      - name: 🧱 Run dbt models
+        working-directory: dbt
+        run: dbt build
+
+      - name: ☁️ Deploy Dataflow (optional)
+        working-directory: dataflow
+        run: |
+          python streaming_pipeline.py \
+            --project=${{ secrets.GCP_PROJECT_ID }} \
+            --region=us-central1 \
+            --runner=DataflowRunner \
+            --input_topic=projects/${{ secrets.GCP_PROJECT_ID }}/topics/leads.raw \
+            --output_table=${{ secrets.GCP_PROJECT_ID }}:leads.br_leads_raw \
+            --temp_location=gs://${{ secrets.GCS_BUCKET }}/temp \
+            --staging_location=gs://${{ secrets.GCS_BUCKET }}/staging
