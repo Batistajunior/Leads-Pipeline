@@ -1,4 +1,4 @@
-name: CI/CD - Leads Pipeline
+name: CI/CD - Leads Pipeline 🚀
 
 on:
   push:
@@ -6,33 +6,76 @@ on:
   pull_request:
 
 jobs:
-  build:
+  build-and-deploy:
+    name: Build & Deploy Data Pipeline
     runs-on: ubuntu-latest
+
+    env:
+      REGION: us-central1
+      DATASET: leads
+
     steps:
+      # -------------------------------
+      # 🧩 Checkout do repositório
+      # -------------------------------
       - name: 📥 Checkout
         uses: actions/checkout@v4
 
+      # -------------------------------
+      # 🐍 Configurar Python 3.11
+      # -------------------------------
       - name: 🐍 Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
+      # -------------------------------
+      # 📦 Instalar dependências
+      # -------------------------------
       - name: 📦 Install dependencies
         run: |
+          pip install --upgrade pip
           pip install dbt-bigquery apache-beam[gcp] google-cloud-bigquery google-cloud-pubsub
 
+      # -------------------------------
+      # 🔐 Autenticar no GCP
+      # -------------------------------
+      - name: 🔑 Setup GCP credentials
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      # -------------------------------
+      # ☁️ Configurar gcloud
+      # -------------------------------
+      - name: ☁️ Setup gcloud CLI
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+
+      # -------------------------------
+      # 🧱 Executar models dbt (Bronze → Silver → Gold)
+      # -------------------------------
       - name: 🧱 Run dbt models
         working-directory: dbt
-        run: dbt build
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
+        run: |
+          dbt debug
+          dbt build
 
-      - name: ☁️ Deploy Dataflow (optional)
+      # -------------------------------
+      # 🚀 (Opcional) Executar pipeline Dataflow
+      # -------------------------------
+      - name: ☁️ Deploy Dataflow Streaming
+        if: github.ref == 'refs/heads/main'
         working-directory: dataflow
         run: |
           python streaming_pipeline.py \
             --project=${{ secrets.GCP_PROJECT_ID }} \
-            --region=us-central1 \
+            --region=${{ env.REGION }} \
             --runner=DataflowRunner \
             --input_topic=projects/${{ secrets.GCP_PROJECT_ID }}/topics/leads.raw \
-            --output_table=${{ secrets.GCP_PROJECT_ID }}:leads.br_leads_raw \
+            --output_table=${{ secrets.GCP_PROJECT_ID }}:${{ env.DATASET }}.br_leads_raw \
             --temp_location=gs://${{ secrets.GCS_BUCKET }}/temp \
             --staging_location=gs://${{ secrets.GCS_BUCKET }}/staging
