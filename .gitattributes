@@ -1,0 +1,110 @@
+# ===============================================================
+# 🌎 Git Attributes — Leads Pipeline (Antonio Carlos Batista Junior)
+# ---------------------------------------------------------------
+# Este arquivo define regras de normalização, detecção de binários
+# e configurações para colaboração consistente no GitHub.
+# ===============================================================
+
+# 🔄 Normaliza finais de linha (LF padrão UNIX)
+* text=auto eol=lf
+
+# ===============================================================
+# 🐍 PYTHON
+# ===============================================================
+*.py text diff=python
+*.ipynb text linguist-language=Python
+requirements.txt text
+Pipfile* text
+setup.py text
+__pycache__/ export-ignore
+
+# ===============================================================
+# 🧰 TERRAFORM
+# ===============================================================
+*.tf text
+*.tfvars text
+*.tfstate binary
+*.tfstate.* binary
+*.plan binary
+.terraform/** filter=lfs diff=lfs merge=lfs -text
+*.zip binary
+*.exe binary
+*.dll binary
+
+# ===============================================================
+# 🧱 DBT / SQL
+# ===============================================================
+*.sql text diff=sql
+*.yml text
+profiles.yml text
+dbt_project.yml text
+
+# ===============================================================
+# ☁️ GCP / CLOUD
+# ===============================================================
+*.json text
+*.yaml text
+*.key filter=lfs diff=lfs merge=lfs -text
+*.pem filter=lfs diff=lfs merge=lfs -text
+*.p12 filter=lfs diff=lfs merge=lfs -text
+
+# ===============================================================
+# ⚙️ INFRA / DEVOPS
+# ===============================================================
+*.sh text eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.dockerfile text
+*.yaml text
+*.yml text
+Dockerfile text
+.env text
+
+# ===============================================================
+# 🧠 DOCUMENTAÇÃO
+# ===============================================================
+*.md text
+README.md text
+LICENSE text
+*.csv text
+*.tsv text
+*.txt text
+*.log text
+
+# ===============================================================
+# 🧩 GITHUB ACTIONS / CI
+# ===============================================================
+.github/** text
+*.yml text
+
+# ===============================================================
+# 🧊 BINÁRIOS / ARTEFATOS (NÃO DIF)
+# ===============================================================
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.mp4 binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.tar binary
+*.tgz binary
+*.whl binary
+*.parquet binary
+*.avro binary
+*.orc binary
+
+# ===============================================================
+# ✅ EXPORT/IGNORE
+# ===============================================================
+.gitignore export-ignore
+.gitattributes export-ignore
+.env export-ignore
+*.key export-ignore
+*.json export-ignore
+*.tfstate export-ignore
+.terraform/ export-ignore
+venv*/ export-ignore
+__pycache__/ export-ignore
