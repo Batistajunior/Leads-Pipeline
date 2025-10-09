@@ -1,0 +1,5 @@
+version: 2
+sources:
+  - name: leads
+    tables:
+      - name: br_leads_raw

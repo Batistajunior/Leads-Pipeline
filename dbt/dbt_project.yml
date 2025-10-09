@@ -1,0 +1,24 @@
+name: leads
+version: '1.0'
+config-version: 2
+
+profile: leads  # 👈 corresponde ao nome no profiles.yml
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_modules"]
+
+models:
+  leads:
+    +materialized: view
+    staging:
+      +materialized: table
+    silver:
+      +materialized: table
+    gold:
+      +materialized: table

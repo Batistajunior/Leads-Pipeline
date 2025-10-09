@@ -1,0 +1,1 @@
+{{ dbt_utils.test_expression_is_true(column_name="taxa_conversao", expression="taxa_conversao >= 0 and taxa_conversao <= 1", model=get_where_subquery(ref('gd_leads_kpis'))) }}

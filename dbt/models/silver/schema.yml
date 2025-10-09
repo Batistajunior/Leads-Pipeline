@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: silver_leads
+    description: "Tabela tratada de leads"
+    columns:
+      - name: lead_id
+        description: "Identificador único do lead"
+        tests:
+          - unique
+          - not_null
+
+      - name: revenue
+        description: "Receita associada ao lead"
+        tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "revenue >= 0"

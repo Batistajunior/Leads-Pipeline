@@ -1,0 +1,1327 @@
+[0m23:53:21.598400 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022F16BF9DB0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022F18CA8BB0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022F18CA89A0>]}
+
+
+============================== 23:53:21.608726 | f9a76416-dcd8-45a2-9fe9-3aa6e3188bad ==============================
+[0m23:53:21.608726 [info ] [MainThread]: Running with dbt=1.11.0-b3
+[0m23:53:21.610173 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'write_json': 'True', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'cache_selected_only': 'False', 'target_path': 'None', 'warn_error': 'None', 'invocation_command': 'dbt debug', 'log_format': 'default', 'version_check': 'True', 'introspect': 'True', 'debug': 'False', 'log_cache_events': 'False', 'fail_fast': 'False', 'no_print': 'None', 'quiet': 'False', 'use_experimental_parser': 'False', 'printer_width': '80', 'empty': 'None', 'indirect_selection': 'eager', 'log_path': 'C:\\Users\\junio\\leads-pipeline\\dbt\\logs', 'profiles_dir': 'C:\\Users\\junio\\leads-pipeline\\dbt', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])'}
+[0m23:53:21.645387 [info ] [MainThread]: dbt version: 1.11.0-b3
+[0m23:53:21.646383 [info ] [MainThread]: python version: 3.10.9
+[0m23:53:21.647390 [info ] [MainThread]: python path: C:\Users\junio\leads-pipeline\dataflow\venv310\Scripts\python.exe
+[0m23:53:21.647390 [info ] [MainThread]: os info: Windows-10-10.0.26100-SP0
+[0m23:53:25.392920 [info ] [MainThread]: Using profiles dir at C:\Users\junio\leads-pipeline\dbt
+[0m23:53:25.393846 [info ] [MainThread]: Using profiles.yml file at C:\Users\junio\leads-pipeline\dbt\profiles.yml
+[0m23:53:25.394870 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\junio\leads-pipeline\dbt\dbt_project.yml
+[0m23:53:25.394870 [info ] [MainThread]: adapter type: bigquery
+[0m23:53:25.394870 [info ] [MainThread]: adapter version: 1.10.2
+[0m23:53:25.550513 [info ] [MainThread]: Configuration:
+[0m23:53:25.552273 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m23:53:25.552273 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m23:53:25.554285 [info ] [MainThread]: Required dependencies:
+[0m23:53:25.554285 [debug] [MainThread]: Executing "git --help"
+[0m23:53:25.618494 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--config-env=<name>=<envvar>] <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m23:53:25.618494 [debug] [MainThread]: STDERR: "b''"
+[0m23:53:25.618494 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m23:53:25.618494 [info ] [MainThread]: Connection:
+[0m23:53:25.618494 [info ] [MainThread]:   method: oauth
+[0m23:53:25.618494 [info ] [MainThread]:   database: batista-393221
+[0m23:53:25.618494 [info ] [MainThread]:   execution_project: batista-393221
+[0m23:53:25.618494 [info ] [MainThread]:   schema: leads
+[0m23:53:25.634158 [info ] [MainThread]:   location: US
+[0m23:53:25.634158 [info ] [MainThread]:   priority: None
+[0m23:53:25.636533 [info ] [MainThread]:   maximum_bytes_billed: None
+[0m23:53:25.637629 [info ] [MainThread]:   impersonate_service_account: None
+[0m23:53:25.639330 [info ] [MainThread]:   job_retry_deadline_seconds: None
+[0m23:53:25.640045 [info ] [MainThread]:   job_retries: 1
+[0m23:53:25.641283 [info ] [MainThread]:   job_creation_timeout_seconds: None
+[0m23:53:25.642844 [info ] [MainThread]:   job_execution_timeout_seconds: None
+[0m23:53:25.644711 [info ] [MainThread]:   timeout_seconds: None
+[0m23:53:25.646615 [info ] [MainThread]:   client_id: None
+[0m23:53:25.647633 [info ] [MainThread]:   token_uri: None
+[0m23:53:25.649126 [info ] [MainThread]:   compute_region: None
+[0m23:53:25.649126 [info ] [MainThread]:   dataproc_cluster_name: None
+[0m23:53:25.650129 [info ] [MainThread]:   gcs_bucket: None
+[0m23:53:25.651125 [info ] [MainThread]:   dataproc_batch: None
+[0m23:53:25.653125 [info ] [MainThread]: Registered adapter: bigquery=1.10.2
+[0m23:53:26.441649 [debug] [MainThread]: Acquiring new bigquery connection 'debug'
+[0m23:53:26.441649 [debug] [MainThread]: On debug: select 1 as id
+[0m23:53:26.441649 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m23:53:27.764843 [debug] [MainThread]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:18e49f28-0c84-4d26-8305-7dc92e511d3c&page=queryresults
+[0m23:53:34.083337 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m23:53:34.083337 [info ] [MainThread]: [32mAll checks passed![0m
+[0m23:53:34.083337 [debug] [MainThread]: Command `dbt debug` succeeded at 23:53:34.083337 after 12.59 seconds
+[0m23:53:34.083337 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m23:53:34.088307 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022F16BF9DB0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022F33B18BB0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022F33BD2EF0>]}
+[0m23:53:34.088307 [debug] [MainThread]: Flushing usage events
+[0m23:53:34.634804 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m23:54:10.933229 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002189D7C9DE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002189F8731F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002189F873010>]}
+
+
+============================== 23:54:10.938302 | 5fafd685-3e3e-496f-970b-2757e5cd96fa ==============================
+[0m23:54:10.938302 [info ] [MainThread]: Running with dbt=1.11.0-b3
+[0m23:54:10.940257 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'send_anonymous_usage_stats': 'True', 'warn_error': 'None', 'cache_selected_only': 'False', 'target_path': 'None', 'version_check': 'True', 'invocation_command': 'dbt run', 'log_format': 'default', 'use_colors': 'True', 'introspect': 'True', 'debug': 'False', 'printer_width': '80', 'fail_fast': 'False', 'no_print': 'None', 'use_experimental_parser': 'False', 'quiet': 'False', 'log_cache_events': 'False', 'empty': 'False', 'indirect_selection': 'eager', 'log_path': 'C:\\Users\\junio\\leads-pipeline\\dbt\\logs', 'profiles_dir': 'C:\\Users\\junio\\leads-pipeline\\dbt', 'static_parser': 'True', 'write_json': 'True'}
+[0m23:54:15.348480 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '5fafd685-3e3e-496f-970b-2757e5cd96fa', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000218BA721B10>]}
+[0m23:54:15.449364 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '5fafd685-3e3e-496f-970b-2757e5cd96fa', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000218BA8EBF10>]}
+[0m23:54:15.450366 [info ] [MainThread]: Registered adapter: bigquery=1.10.2
+[0m23:54:16.680327 [debug] [MainThread]: checksum: e63134dccc1251cfb572caf0e4aa952f030c125ee3634f3bf2c0a2e1bb6ae349, vars: {}, profile: , target: , version: 1.11.0b3
+[0m23:54:16.680327 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m23:54:16.680327 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '5fafd685-3e3e-496f-970b-2757e5cd96fa', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000218BA6B73D0>]}
+[0m23:54:22.457501 [warn ] [MainThread]: [[33mWARNING[0m]: Did not find matching node for patch with name 'gold_leads' in the 'models' section of file 'models\gold\schema.yml'
+[0m23:54:22.666562 [warn ] [MainThread]: [[33mWARNING[0m]: Did not find matching node for patch with name 'silver_leads' in the 'models' section of file 'models\silver\schema.yml'
+[0m23:54:22.714357 [warn ] [MainThread]: [[33mWARNING[0m]: Test 'test.leads.not_null_gold_leads_country.b206d28faa' (models\gold\schema.yml) depends on a node named 'gold_leads' in package '' which was not found
+[0m23:54:22.715357 [warn ] [MainThread]: [[33mWARNING[0m]: Test 'test.leads.dbt_utils_expression_is_true_gold_leads_conversion_rate__conversion_rate_0_AND_conversion_rate_1.92b371894e' (models\gold\schema.yml) depends on a node named 'gold_leads' in package '' which was not found
+[0m23:54:22.716344 [warn ] [MainThread]: [[33mWARNING[0m]: Test 'test.leads.unique_silver_leads_lead_id.afa7debb2c' (models\silver\schema.yml) depends on a node named 'silver_leads' in package '' which was not found
+[0m23:54:22.717338 [warn ] [MainThread]: [[33mWARNING[0m]: Test 'test.leads.not_null_silver_leads_lead_id.288eed5f91' (models\silver\schema.yml) depends on a node named 'silver_leads' in package '' which was not found
+[0m23:54:22.717338 [warn ] [MainThread]: [[33mWARNING[0m]: Test 'test.leads.dbt_utils_expression_is_true_silver_leads_revenue__revenue_0.19aff7e218' (models\silver\schema.yml) depends on a node named 'silver_leads' in package '' which was not found
+[0m23:54:22.786092 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.leads.staging
+[0m23:54:22.803391 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '5fafd685-3e3e-496f-970b-2757e5cd96fa', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000218BC2E4130>]}
+[0m23:54:22.885637 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m23:54:22.917193 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m23:54:22.978354 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '5fafd685-3e3e-496f-970b-2757e5cd96fa', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000218BC2E5780>]}
+[0m23:54:22.979351 [info ] [MainThread]: Found 3 models, 1 source, 508 macros
+[0m23:54:22.981356 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '5fafd685-3e3e-496f-970b-2757e5cd96fa', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000218BC204CD0>]}
+[0m23:54:22.983367 [info ] [MainThread]: 
+[0m23:54:22.984355 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m23:54:22.985354 [info ] [MainThread]: 
+[0m23:54:22.986373 [debug] [MainThread]: Acquiring new bigquery connection 'master'
+[0m23:54:22.995366 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_batista-393221'
+[0m23:54:22.997362 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m23:54:24.139910 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_batista-393221_leads'
+[0m23:54:24.139910 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m23:54:24.611693 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '5fafd685-3e3e-496f-970b-2757e5cd96fa', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002189F839D20>]}
+[0m23:54:24.611693 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m23:54:24.630226 [debug] [Thread-1 (]: Began running node model.leads.br_leads_raw
+[0m23:54:24.637436 [info ] [Thread-1 (]: 1 of 3 START sql view model leads.br_leads_raw ................................. [RUN]
+[0m23:54:24.640443 [debug] [Thread-1 (]: Acquiring new bigquery connection 'model.leads.br_leads_raw'
+[0m23:54:24.641415 [debug] [Thread-1 (]: Began compiling node model.leads.br_leads_raw
+[0m23:54:24.657352 [debug] [Thread-1 (]: Writing injected SQL for node "model.leads.br_leads_raw"
+[0m23:54:24.662354 [debug] [Thread-1 (]: Began executing node model.leads.br_leads_raw
+[0m23:54:24.702840 [debug] [Thread-1 (]: Writing runtime sql for node "model.leads.br_leads_raw"
+[0m23:54:24.706214 [debug] [Thread-1 (]: On model.leads.br_leads_raw: /* {"app": "dbt", "dbt_version": "1.11.0b3", "profile_name": "leads", "target_name": "dev", "node_id": "model.leads.br_leads_raw"} */
+
+
+  create or replace view `batista-393221`.`leads`.`br_leads_raw`
+  OPTIONS()
+  as -- staging para normalizar tipos
+select
+  timestamp(event_ts) as event_ts,
+  cast(lead_id as string) as lead_id,
+  cast(lead_source as string) as lead_source,
+  cast(country as string) as country,
+  cast(age as int64) as age,
+  cast(revenue as float64) as revenue,
+  cast(lead_description as string) as lead_description,
+  cast(converted as bool) as converted,
+  timestamp(ingest_ts) as ingest_ts,
+  raw_payload
+from `batista-393221`.`leads`.`br_leads_raw`;
+
+
+[0m23:54:24.706214 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m23:54:25.286206 [debug] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:fcb7d46f-d4e7-4362-8aeb-ee774501d9f7&page=queryresults
+[0m23:54:25.286206 [error] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:fcb7d46f-d4e7-4362-8aeb-ee774501d9f7&page=queryresults
+[0m23:54:25.344277 [debug] [Thread-1 (]: Database Error in model br_leads_raw (models\bronze\br_leads_raw.sql)
+  Not found: Table batista-393221:leads.br_leads_raw was not found in location US
+  compiled code at target\run\leads\models\bronze\br_leads_raw.sql
+[0m23:54:25.344277 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '5fafd685-3e3e-496f-970b-2757e5cd96fa', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002189D402C50>]}
+[0m23:54:25.352159 [error] [Thread-1 (]: 1 of 3 ERROR creating sql view model leads.br_leads_raw ........................ [[31mERROR[0m in 0.70s]
+[0m23:54:25.352788 [debug] [Thread-1 (]: Finished running node model.leads.br_leads_raw
+[0m23:54:25.352788 [debug] [Thread-7 (]: Marking all children of 'model.leads.br_leads_raw' to be skipped because of status 'error'.  Reason: Database Error in model br_leads_raw (models\bronze\br_leads_raw.sql)
+  Not found: Table batista-393221:leads.br_leads_raw was not found in location US
+  compiled code at target\run\leads\models\bronze\br_leads_raw.sql.
+[0m23:54:25.352788 [debug] [Thread-3 (]: Began running node model.leads.sv_leads_clean
+[0m23:54:25.352788 [info ] [Thread-3 (]: 2 of 3 SKIP relation leads.sv_leads_clean ...................................... [[33mSKIP[0m]
+[0m23:54:25.360292 [debug] [Thread-3 (]: Finished running node model.leads.sv_leads_clean
+[0m23:54:25.362309 [debug] [Thread-2 (]: Began running node model.leads.gd_leads_kpis
+[0m23:54:25.363396 [info ] [Thread-2 (]: 3 of 3 SKIP relation leads.gd_leads_kpis ....................................... [[33mSKIP[0m]
+[0m23:54:25.364300 [debug] [Thread-2 (]: Finished running node model.leads.gd_leads_kpis
+[0m23:54:25.366298 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m23:54:25.367297 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m23:54:25.367297 [debug] [MainThread]: Connection 'list_batista-393221' was properly closed.
+[0m23:54:25.369806 [debug] [MainThread]: Connection 'list_batista-393221_leads' was properly closed.
+[0m23:54:25.370697 [debug] [MainThread]: Connection 'model.leads.br_leads_raw' was properly closed.
+[0m23:54:25.371678 [info ] [MainThread]: 
+[0m23:54:25.372682 [info ] [MainThread]: Finished running 1 incremental model, 1 table model, 1 view model in 0 hours 0 minutes and 2.39 seconds (2.39s).
+[0m23:54:25.375814 [debug] [MainThread]: Command end result
+[0m23:54:25.400470 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m23:54:25.403966 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m23:54:25.411330 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\junio\leads-pipeline\dbt\target\run_results.json
+[0m23:54:25.412241 [info ] [MainThread]: 
+[0m23:54:25.412241 [info ] [MainThread]: [31mCompleted with 1 error, 0 partial successes, and 0 warnings:[0m
+[0m23:54:25.412241 [info ] [MainThread]: 
+[0m23:54:25.412241 [error] [MainThread]: [31mFailure in model br_leads_raw (models\bronze\br_leads_raw.sql)[0m
+[0m23:54:25.412241 [error] [MainThread]:   Database Error in model br_leads_raw (models\bronze\br_leads_raw.sql)
+  Not found: Table batista-393221:leads.br_leads_raw was not found in location US
+  compiled code at target\run\leads\models\bronze\br_leads_raw.sql
+[0m23:54:25.412241 [info ] [MainThread]: 
+[0m23:54:25.412241 [info ] [MainThread]:   compiled code at target\compiled\leads\models\bronze\br_leads_raw.sql
+[0m23:54:25.419937 [info ] [MainThread]: 
+[0m23:54:25.420947 [info ] [MainThread]: Done. PASS=0 WARN=0 ERROR=1 SKIP=2 NO-OP=0 TOTAL=3
+[0m23:54:25.421951 [debug] [MainThread]: Command `dbt run` failed at 23:54:25.421951 after 14.63 seconds
+[0m23:54:25.422959 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002189D7C9DE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000218BA722860>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002189F190A60>]}
+[0m23:54:25.422959 [debug] [MainThread]: Flushing usage events
+[0m23:54:25.878096 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m23:54:46.269878 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002A736E59DB0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002A738EFF490>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002A738EFF2B0>]}
+
+
+============================== 23:54:46.274881 | 2db5c502-feb7-4e48-956c-daf711543883 ==============================
+[0m23:54:46.274881 [info ] [MainThread]: Running with dbt=1.11.0-b3
+[0m23:54:46.275882 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'send_anonymous_usage_stats': 'True', 'warn_error': 'None', 'cache_selected_only': 'False', 'target_path': 'None', 'use_colors': 'True', 'invocation_command': 'dbt test', 'log_format': 'default', 'version_check': 'True', 'introspect': 'True', 'debug': 'False', 'log_cache_events': 'False', 'fail_fast': 'False', 'no_print': 'None', 'use_experimental_parser': 'False', 'empty': 'None', 'printer_width': '80', 'quiet': 'False', 'indirect_selection': 'eager', 'log_path': 'C:\\Users\\junio\\leads-pipeline\\dbt\\logs', 'profiles_dir': 'C:\\Users\\junio\\leads-pipeline\\dbt', 'static_parser': 'True', 'write_json': 'True'}
+[0m23:54:50.105729 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '2db5c502-feb7-4e48-956c-daf711543883', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002A753DDB220>]}
+[0m23:54:50.185622 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '2db5c502-feb7-4e48-956c-daf711543883', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002A74EDFB700>]}
+[0m23:54:50.186631 [info ] [MainThread]: Registered adapter: bigquery=1.10.2
+[0m23:54:50.733857 [debug] [MainThread]: checksum: e63134dccc1251cfb572caf0e4aa952f030c125ee3634f3bf2c0a2e1bb6ae349, vars: {}, profile: , target: , version: 1.11.0b3
+[0m23:54:50.912482 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m23:54:50.912482 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m23:54:50.929789 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.leads.staging
+[0m23:54:50.974907 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '2db5c502-feb7-4e48-956c-daf711543883', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002A7554FDF30>]}
+[0m23:54:51.192383 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m23:54:51.192383 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m23:54:51.240315 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '2db5c502-feb7-4e48-956c-daf711543883', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002A7555257B0>]}
+[0m23:54:51.240315 [info ] [MainThread]: Found 3 models, 1 source, 508 macros
+[0m23:54:51.240315 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '2db5c502-feb7-4e48-956c-daf711543883', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002A7555273D0>]}
+[0m23:54:51.240315 [warn ] [MainThread]: Nothing to do. Try checking your model configs and model specification args
+[0m23:54:51.240315 [debug] [MainThread]: Command end result
+[0m23:54:51.268756 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m23:54:51.269762 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m23:54:51.275884 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\junio\leads-pipeline\dbt\target\run_results.json
+[0m23:54:51.279139 [debug] [MainThread]: Command `dbt test` succeeded at 23:54:51.278768 after 5.15 seconds
+[0m23:54:51.279139 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002A736E59DB0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002A7554C5B70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002A7554C5930>]}
+[0m23:54:51.280153 [debug] [MainThread]: Flushing usage events
+[0m23:54:51.836217 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m23:55:42.676098 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000018FC1049DE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000018FC21231F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000018FC2123010>]}
+
+
+============================== 23:55:42.681098 | a795264f-b13e-4c80-9c64-72eb0d761161 ==============================
+[0m23:55:42.681098 [info ] [MainThread]: Running with dbt=1.11.0-b3
+[0m23:55:42.682114 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'profiles_dir': 'C:\\Users\\junio\\leads-pipeline\\dbt', 'send_anonymous_usage_stats': 'True', 'version_check': 'True', 'cache_selected_only': 'False', 'target_path': 'None', 'use_colors': 'True', 'invocation_command': 'dbt run', 'log_format': 'default', 'warn_error': 'None', 'introspect': 'True', 'debug': 'False', 'log_cache_events': 'False', 'fail_fast': 'False', 'no_print': 'None', 'empty': 'False', 'quiet': 'False', 'use_experimental_parser': 'False', 'printer_width': '80', 'indirect_selection': 'eager', 'log_path': 'C:\\Users\\junio\\leads-pipeline\\dbt\\logs', 'write_json': 'True', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])'}
+[0m23:55:46.710037 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'a795264f-b13e-4c80-9c64-72eb0d761161', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000018FBE161F30>]}
+[0m23:55:46.783388 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'a795264f-b13e-4c80-9c64-72eb0d761161', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000018FC204FD00>]}
+[0m23:55:46.783388 [info ] [MainThread]: Registered adapter: bigquery=1.10.2
+[0m23:55:47.370132 [debug] [MainThread]: checksum: e63134dccc1251cfb572caf0e4aa952f030c125ee3634f3bf2c0a2e1bb6ae349, vars: {}, profile: , target: , version: 1.11.0b3
+[0m23:55:47.550444 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m23:55:47.550444 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m23:55:47.558633 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.leads.staging
+[0m23:55:47.625792 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'a795264f-b13e-4c80-9c64-72eb0d761161', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000018FDE71DE40>]}
+[0m23:55:47.872717 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m23:55:47.875719 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m23:55:47.900358 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'a795264f-b13e-4c80-9c64-72eb0d761161', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000018FDE5BB670>]}
+[0m23:55:47.900358 [info ] [MainThread]: Found 3 models, 1 source, 508 macros
+[0m23:55:47.900358 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'a795264f-b13e-4c80-9c64-72eb0d761161', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000018FDE5BBDF0>]}
+[0m23:55:47.900358 [info ] [MainThread]: 
+[0m23:55:47.900358 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m23:55:47.900358 [info ] [MainThread]: 
+[0m23:55:47.900358 [debug] [MainThread]: Acquiring new bigquery connection 'master'
+[0m23:55:47.915688 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_batista-393221'
+[0m23:55:47.916710 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m23:55:48.738535 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_batista-393221_leads'
+[0m23:55:48.741664 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m23:55:49.291289 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'a795264f-b13e-4c80-9c64-72eb0d761161', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000018FDD1C8D30>]}
+[0m23:55:49.291289 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m23:55:49.291289 [debug] [Thread-1 (]: Began running node model.leads.br_leads_raw
+[0m23:55:49.291289 [info ] [Thread-1 (]: 1 of 3 START sql view model leads.br_leads_raw ................................. [RUN]
+[0m23:55:49.291289 [debug] [Thread-1 (]: Acquiring new bigquery connection 'model.leads.br_leads_raw'
+[0m23:55:49.291289 [debug] [Thread-1 (]: Began compiling node model.leads.br_leads_raw
+[0m23:55:49.307083 [debug] [Thread-1 (]: Writing injected SQL for node "model.leads.br_leads_raw"
+[0m23:55:49.307083 [debug] [Thread-1 (]: Began executing node model.leads.br_leads_raw
+[0m23:55:49.329377 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m23:55:49.334238 [debug] [Thread-1 (]: Compilation Error in model br_leads_raw (models\bronze\br_leads_raw.sql)
+  Trying to create view `batista-393221`.`leads`.`br_leads_raw`, but it currently exists as a table. Either drop `batista-393221`.`leads`.`br_leads_raw` manually, or run dbt with `--full-refresh` and dbt will drop it for you.
+  
+  > in macro bigquery__handle_existing_table (macros\materializations\view.sql)
+  > called by macro handle_existing_table (macros\relations\view\replace.sql)
+  > called by macro bigquery__create_or_replace_view (macros\relations\view\replace.sql)
+  > called by macro materialization_view_bigquery (macros\materializations\view.sql)
+  > called by model br_leads_raw (models\bronze\br_leads_raw.sql)
+[0m23:55:49.339094 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'a795264f-b13e-4c80-9c64-72eb0d761161', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000018FDE501120>]}
+[0m23:55:49.343188 [error] [Thread-1 (]: 1 of 3 ERROR creating sql view model leads.br_leads_raw ........................ [[31mERROR[0m in 0.05s]
+[0m23:55:49.344803 [debug] [Thread-1 (]: Finished running node model.leads.br_leads_raw
+[0m23:55:49.344803 [debug] [Thread-7 (]: Marking all children of 'model.leads.br_leads_raw' to be skipped because of status 'error'.  Reason: Compilation Error in model br_leads_raw (models\bronze\br_leads_raw.sql)
+  Trying to create view `batista-393221`.`leads`.`br_leads_raw`, but it currently exists as a table. Either drop `batista-393221`.`leads`.`br_leads_raw` manually, or run dbt with `--full-refresh` and dbt will drop it for you.
+  
+  > in macro bigquery__handle_existing_table (macros\materializations\view.sql)
+  > called by macro handle_existing_table (macros\relations\view\replace.sql)
+  > called by macro bigquery__create_or_replace_view (macros\relations\view\replace.sql)
+  > called by macro materialization_view_bigquery (macros\materializations\view.sql)
+  > called by model br_leads_raw (models\bronze\br_leads_raw.sql).
+[0m23:55:49.349658 [debug] [Thread-3 (]: Began running node model.leads.sv_leads_clean
+[0m23:55:49.353141 [info ] [Thread-3 (]: 2 of 3 SKIP relation leads.sv_leads_clean ...................................... [[33mSKIP[0m]
+[0m23:55:49.354077 [debug] [Thread-3 (]: Finished running node model.leads.sv_leads_clean
+[0m23:55:49.355132 [debug] [Thread-2 (]: Began running node model.leads.gd_leads_kpis
+[0m23:55:49.356073 [info ] [Thread-2 (]: 3 of 3 SKIP relation leads.gd_leads_kpis ....................................... [[33mSKIP[0m]
+[0m23:55:49.356073 [debug] [Thread-2 (]: Finished running node model.leads.gd_leads_kpis
+[0m23:55:49.359164 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m23:55:49.360174 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m23:55:49.362826 [debug] [MainThread]: Connection 'list_batista-393221' was properly closed.
+[0m23:55:49.362826 [debug] [MainThread]: Connection 'list_batista-393221_leads' was properly closed.
+[0m23:55:49.363951 [debug] [MainThread]: Connection 'model.leads.br_leads_raw' was properly closed.
+[0m23:55:49.363951 [info ] [MainThread]: 
+[0m23:55:49.365054 [info ] [MainThread]: Finished running 1 incremental model, 1 table model, 1 view model in 0 hours 0 minutes and 1.46 seconds (1.46s).
+[0m23:55:49.366065 [debug] [MainThread]: Command end result
+[0m23:55:49.393407 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m23:55:49.396416 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m23:55:49.404480 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\junio\leads-pipeline\dbt\target\run_results.json
+[0m23:55:49.404480 [info ] [MainThread]: 
+[0m23:55:49.405414 [info ] [MainThread]: [31mCompleted with 1 error, 0 partial successes, and 0 warnings:[0m
+[0m23:55:49.406452 [info ] [MainThread]: 
+[0m23:55:49.407500 [error] [MainThread]: [31mFailure in model br_leads_raw (models\bronze\br_leads_raw.sql)[0m
+[0m23:55:49.408408 [error] [MainThread]:   Compilation Error in model br_leads_raw (models\bronze\br_leads_raw.sql)
+  Trying to create view `batista-393221`.`leads`.`br_leads_raw`, but it currently exists as a table. Either drop `batista-393221`.`leads`.`br_leads_raw` manually, or run dbt with `--full-refresh` and dbt will drop it for you.
+  
+  > in macro bigquery__handle_existing_table (macros\materializations\view.sql)
+  > called by macro handle_existing_table (macros\relations\view\replace.sql)
+  > called by macro bigquery__create_or_replace_view (macros\relations\view\replace.sql)
+  > called by macro materialization_view_bigquery (macros\materializations\view.sql)
+  > called by model br_leads_raw (models\bronze\br_leads_raw.sql)
+[0m23:55:49.409531 [info ] [MainThread]: 
+[0m23:55:49.410584 [info ] [MainThread]:   compiled code at target\compiled\leads\models\bronze\br_leads_raw.sql
+[0m23:55:49.412307 [info ] [MainThread]: 
+[0m23:55:49.413316 [info ] [MainThread]: Done. PASS=0 WARN=0 ERROR=1 SKIP=2 NO-OP=0 TOTAL=3
+[0m23:55:49.414325 [debug] [MainThread]: Command `dbt run` failed at 23:55:49.414325 after 6.87 seconds
+[0m23:55:49.414325 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000018FC1049DE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000018FC113CBE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000018FC182B040>]}
+[0m23:55:49.415314 [debug] [MainThread]: Flushing usage events
+[0m23:55:50.603027 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m23:56:34.569224 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026864729D80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000268657FF160>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000268657FEF80>]}
+
+
+============================== 23:56:34.569224 | c7418932-d89a-446f-a779-c5dbde69d294 ==============================
+[0m23:56:34.569224 [info ] [MainThread]: Running with dbt=1.11.0-b3
+[0m23:56:34.574571 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'write_json': 'True', 'send_anonymous_usage_stats': 'True', 'warn_error': 'None', 'cache_selected_only': 'False', 'target_path': 'None', 'version_check': 'True', 'invocation_command': 'dbt run --full-refresh', 'log_format': 'default', 'use_colors': 'True', 'introspect': 'True', 'debug': 'False', 'printer_width': '80', 'fail_fast': 'False', 'no_print': 'None', 'quiet': 'False', 'use_experimental_parser': 'False', 'log_cache_events': 'False', 'empty': 'False', 'log_path': 'C:\\Users\\junio\\leads-pipeline\\dbt\\logs', 'indirect_selection': 'eager', 'profiles_dir': 'C:\\Users\\junio\\leads-pipeline\\dbt', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])'}
+[0m23:56:38.161947 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'c7418932-d89a-446f-a779-c5dbde69d294', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000268006B3610>]}
+[0m23:56:38.234795 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'c7418932-d89a-446f-a779-c5dbde69d294', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002687B6E5450>]}
+[0m23:56:38.235689 [info ] [MainThread]: Registered adapter: bigquery=1.10.2
+[0m23:56:38.813400 [debug] [MainThread]: checksum: e63134dccc1251cfb572caf0e4aa952f030c125ee3634f3bf2c0a2e1bb6ae349, vars: {}, profile: , target: , version: 1.11.0b3
+[0m23:56:38.963637 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m23:56:38.963637 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m23:56:38.975800 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.leads.staging
+[0m23:56:39.024054 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'c7418932-d89a-446f-a779-c5dbde69d294', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026801DFDDE0>]}
+[0m23:56:39.263455 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m23:56:39.270985 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m23:56:39.302658 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'c7418932-d89a-446f-a779-c5dbde69d294', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026801C9A020>]}
+[0m23:56:39.302658 [info ] [MainThread]: Found 3 models, 1 source, 508 macros
+[0m23:56:39.302658 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'c7418932-d89a-446f-a779-c5dbde69d294', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026801C9A050>]}
+[0m23:56:39.302658 [info ] [MainThread]: 
+[0m23:56:39.302658 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m23:56:39.302658 [info ] [MainThread]: 
+[0m23:56:39.316420 [debug] [MainThread]: Acquiring new bigquery connection 'master'
+[0m23:56:39.325610 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_batista-393221'
+[0m23:56:39.326611 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m23:56:40.163112 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_batista-393221_leads'
+[0m23:56:40.166053 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m23:56:40.628188 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'c7418932-d89a-446f-a779-c5dbde69d294', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026862E8A2F0>]}
+[0m23:56:40.631777 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m23:56:40.643776 [debug] [Thread-1 (]: Began running node model.leads.br_leads_raw
+[0m23:56:40.645818 [info ] [Thread-1 (]: 1 of 3 START sql view model leads.br_leads_raw ................................. [RUN]
+[0m23:56:40.645818 [debug] [Thread-1 (]: Acquiring new bigquery connection 'model.leads.br_leads_raw'
+[0m23:56:40.645818 [debug] [Thread-1 (]: Began compiling node model.leads.br_leads_raw
+[0m23:56:40.645818 [debug] [Thread-1 (]: Writing injected SQL for node "model.leads.br_leads_raw"
+[0m23:56:40.645818 [debug] [Thread-1 (]: Began executing node model.leads.br_leads_raw
+[0m23:56:40.682547 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m23:56:41.369256 [debug] [Thread-1 (]: Writing runtime sql for node "model.leads.br_leads_raw"
+[0m23:56:41.369256 [debug] [Thread-1 (]: On model.leads.br_leads_raw: /* {"app": "dbt", "dbt_version": "1.11.0b3", "profile_name": "leads", "target_name": "dev", "node_id": "model.leads.br_leads_raw"} */
+
+
+  create or replace view `batista-393221`.`leads`.`br_leads_raw`
+  OPTIONS()
+  as -- staging para normalizar tipos
+select
+  timestamp(event_ts) as event_ts,
+  cast(lead_id as string) as lead_id,
+  cast(lead_source as string) as lead_source,
+  cast(country as string) as country,
+  cast(age as int64) as age,
+  cast(revenue as float64) as revenue,
+  cast(lead_description as string) as lead_description,
+  cast(converted as bool) as converted,
+  timestamp(ingest_ts) as ingest_ts,
+  raw_payload
+from `batista-393221`.`leads`.`br_leads_raw`;
+
+
+[0m23:56:41.832062 [debug] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:df3203ed-b5be-4bfc-9274-7b1c5c6e7b3a&page=queryresults
+[0m23:56:41.832062 [error] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:df3203ed-b5be-4bfc-9274-7b1c5c6e7b3a&page=queryresults
+[0m23:56:41.832062 [debug] [Thread-1 (]: Database Error in model br_leads_raw (models\bronze\br_leads_raw.sql)
+  Not found: Table batista-393221:leads.br_leads_raw was not found in location US
+  compiled code at target\run\leads\models\bronze\br_leads_raw.sql
+[0m23:56:41.832062 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'c7418932-d89a-446f-a779-c5dbde69d294', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026801BEC970>]}
+[0m23:56:41.832062 [error] [Thread-1 (]: 1 of 3 ERROR creating sql view model leads.br_leads_raw ........................ [[31mERROR[0m in 1.19s]
+[0m23:56:41.845005 [debug] [Thread-1 (]: Finished running node model.leads.br_leads_raw
+[0m23:56:41.847232 [debug] [Thread-7 (]: Marking all children of 'model.leads.br_leads_raw' to be skipped because of status 'error'.  Reason: Database Error in model br_leads_raw (models\bronze\br_leads_raw.sql)
+  Not found: Table batista-393221:leads.br_leads_raw was not found in location US
+  compiled code at target\run\leads\models\bronze\br_leads_raw.sql.
+[0m23:56:41.850011 [debug] [Thread-3 (]: Began running node model.leads.sv_leads_clean
+[0m23:56:41.850011 [info ] [Thread-3 (]: 2 of 3 SKIP relation leads.sv_leads_clean ...................................... [[33mSKIP[0m]
+[0m23:56:41.850011 [debug] [Thread-3 (]: Finished running node model.leads.sv_leads_clean
+[0m23:56:41.856406 [debug] [Thread-2 (]: Began running node model.leads.gd_leads_kpis
+[0m23:56:41.857405 [info ] [Thread-2 (]: 3 of 3 SKIP relation leads.gd_leads_kpis ....................................... [[33mSKIP[0m]
+[0m23:56:41.857405 [debug] [Thread-2 (]: Finished running node model.leads.gd_leads_kpis
+[0m23:56:41.860437 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m23:56:41.861917 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m23:56:41.861917 [debug] [MainThread]: Connection 'list_batista-393221' was properly closed.
+[0m23:56:41.861917 [debug] [MainThread]: Connection 'list_batista-393221_leads' was properly closed.
+[0m23:56:41.861917 [debug] [MainThread]: Connection 'model.leads.br_leads_raw' was properly closed.
+[0m23:56:41.861917 [info ] [MainThread]: 
+[0m23:56:41.861917 [info ] [MainThread]: Finished running 1 incremental model, 1 table model, 1 view model in 0 hours 0 minutes and 2.55 seconds (2.55s).
+[0m23:56:41.867678 [debug] [MainThread]: Command end result
+[0m23:56:41.887408 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m23:56:41.894863 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m23:56:41.904863 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\junio\leads-pipeline\dbt\target\run_results.json
+[0m23:56:41.904863 [info ] [MainThread]: 
+[0m23:56:41.906862 [info ] [MainThread]: [31mCompleted with 1 error, 0 partial successes, and 0 warnings:[0m
+[0m23:56:41.907862 [info ] [MainThread]: 
+[0m23:56:41.908861 [error] [MainThread]: [31mFailure in model br_leads_raw (models\bronze\br_leads_raw.sql)[0m
+[0m23:56:41.910190 [error] [MainThread]:   Database Error in model br_leads_raw (models\bronze\br_leads_raw.sql)
+  Not found: Table batista-393221:leads.br_leads_raw was not found in location US
+  compiled code at target\run\leads\models\bronze\br_leads_raw.sql
+[0m23:56:41.912888 [info ] [MainThread]: 
+[0m23:56:41.914733 [info ] [MainThread]:   compiled code at target\compiled\leads\models\bronze\br_leads_raw.sql
+[0m23:56:41.917804 [info ] [MainThread]: 
+[0m23:56:41.919807 [info ] [MainThread]: Done. PASS=0 WARN=0 ERROR=1 SKIP=2 NO-OP=0 TOTAL=3
+[0m23:56:41.922359 [debug] [MainThread]: Command `dbt run` failed at 23:56:41.922359 after 7.45 seconds
+[0m23:56:41.923346 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026864729D80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026801D3A770>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000268632E11B0>]}
+[0m23:56:41.924517 [debug] [MainThread]: Flushing usage events
+[0m23:56:42.412213 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m23:58:15.270591 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EF66425DE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EF684D31F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EF684D3010>]}
+
+
+============================== 23:58:15.270591 | 43205ba1-40e8-48c3-9a04-c6bd5819930e ==============================
+[0m23:58:15.270591 [info ] [MainThread]: Running with dbt=1.11.0-b3
+[0m23:58:15.270591 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'cache_selected_only': 'False', 'target_path': 'None', 'warn_error': 'None', 'invocation_command': 'dbt run', 'log_format': 'default', 'version_check': 'True', 'introspect': 'True', 'debug': 'False', 'log_cache_events': 'False', 'fail_fast': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'False', 'printer_width': '80', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'C:\\Users\\junio\\leads-pipeline\\dbt\\logs', 'write_json': 'True', 'static_parser': 'True', 'profiles_dir': 'C:\\Users\\junio\\leads-pipeline\\dbt'}
+[0m23:58:18.660343 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '43205ba1-40e8-48c3-9a04-c6bd5819930e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EF664F7490>]}
+[0m23:58:18.739308 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '43205ba1-40e8-48c3-9a04-c6bd5819930e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EF682F52D0>]}
+[0m23:58:18.739308 [info ] [MainThread]: Registered adapter: bigquery=1.10.2
+[0m23:58:19.363983 [debug] [MainThread]: checksum: e63134dccc1251cfb572caf0e4aa952f030c125ee3634f3bf2c0a2e1bb6ae349, vars: {}, profile: , target: , version: 1.11.0b3
+[0m23:58:19.504722 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 1 files changed.
+[0m23:58:19.504722 [debug] [MainThread]: Partial parsing: updated file: leads://models\bronze\br_leads_raw.sql
+[0m23:58:19.952817 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.leads.staging
+[0m23:58:19.972105 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '43205ba1-40e8-48c3-9a04-c6bd5819930e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EF04B8A6E0>]}
+[0m23:58:20.051272 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m23:58:20.051272 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m23:58:20.099340 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '43205ba1-40e8-48c3-9a04-c6bd5819930e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EF04B8A590>]}
+[0m23:58:20.099340 [info ] [MainThread]: Found 3 models, 1 source, 508 macros
+[0m23:58:20.099340 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '43205ba1-40e8-48c3-9a04-c6bd5819930e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EF04B8A380>]}
+[0m23:58:20.103677 [info ] [MainThread]: 
+[0m23:58:20.103677 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m23:58:20.103677 [info ] [MainThread]: 
+[0m23:58:20.103677 [debug] [MainThread]: Acquiring new bigquery connection 'master'
+[0m23:58:20.103677 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_batista-393221'
+[0m23:58:20.103677 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m23:58:20.900743 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_batista-393221_leads'
+[0m23:58:20.901651 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m23:58:21.371399 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '43205ba1-40e8-48c3-9a04-c6bd5819930e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EF03578FD0>]}
+[0m23:58:21.371399 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m23:58:21.379658 [debug] [Thread-1 (]: Began running node model.leads.br_leads_raw
+[0m23:58:21.379658 [info ] [Thread-1 (]: 1 of 3 START sql table model leads.br_leads_raw ................................ [RUN]
+[0m23:58:21.379658 [debug] [Thread-1 (]: Acquiring new bigquery connection 'model.leads.br_leads_raw'
+[0m23:58:21.389232 [debug] [Thread-1 (]: Began compiling node model.leads.br_leads_raw
+[0m23:58:21.397434 [debug] [Thread-1 (]: Writing injected SQL for node "model.leads.br_leads_raw"
+[0m23:58:21.399158 [debug] [Thread-1 (]: Began executing node model.leads.br_leads_raw
+[0m23:58:21.438787 [debug] [Thread-1 (]: Writing runtime sql for node "model.leads.br_leads_raw"
+[0m23:58:21.440801 [debug] [Thread-1 (]: On model.leads.br_leads_raw: /* {"app": "dbt", "dbt_version": "1.11.0b3", "profile_name": "leads", "target_name": "dev", "node_id": "model.leads.br_leads_raw"} */
+
+  
+    
+
+    create or replace table `batista-393221`.`leads`.`br_leads_raw`
+      
+    
+    
+
+    
+    OPTIONS()
+    as (
+      
+
+-- Modelo bronze (lendo dados brutos gerados pelo Dataflow)
+-- Normaliza tipos e garante consistência no esquema
+
+select
+  timestamp(event_ts) as event_ts,
+  cast(lead_id as string) as lead_id,
+  cast(lead_source as string) as lead_source,
+  cast(country as string) as country,
+  cast(age as int64) as age,
+  cast(revenue as float64) as revenue,
+  cast(lead_description as string) as lead_description,
+  cast(converted as bool) as converted,
+  timestamp(ingest_ts) as ingest_ts
+from `batista-393221.leads.br_leads_raw`
+    );
+  
+[0m23:58:21.440801 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m23:58:22.181791 [debug] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:9b43d811-f976-4494-aeae-bc93b867f181&page=queryresults
+[0m23:58:22.181791 [error] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:9b43d811-f976-4494-aeae-bc93b867f181&page=queryresults
+[0m23:58:22.181791 [debug] [Thread-1 (]: Database Error in model br_leads_raw (models\bronze\br_leads_raw.sql)
+  Not found: Table batista-393221:leads.br_leads_raw was not found in location US
+  compiled code at target\run\leads\models\bronze\br_leads_raw.sql
+[0m23:58:22.193436 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '43205ba1-40e8-48c3-9a04-c6bd5819930e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EF66062C50>]}
+[0m23:58:22.195204 [error] [Thread-1 (]: 1 of 3 ERROR creating sql table model leads.br_leads_raw ....................... [[31mERROR[0m in 0.80s]
+[0m23:58:22.196067 [debug] [Thread-1 (]: Finished running node model.leads.br_leads_raw
+[0m23:58:22.197575 [debug] [Thread-7 (]: Marking all children of 'model.leads.br_leads_raw' to be skipped because of status 'error'.  Reason: Database Error in model br_leads_raw (models\bronze\br_leads_raw.sql)
+  Not found: Table batista-393221:leads.br_leads_raw was not found in location US
+  compiled code at target\run\leads\models\bronze\br_leads_raw.sql.
+[0m23:58:22.199160 [debug] [Thread-3 (]: Began running node model.leads.sv_leads_clean
+[0m23:58:22.199160 [info ] [Thread-3 (]: 2 of 3 SKIP relation leads.sv_leads_clean ...................................... [[33mSKIP[0m]
+[0m23:58:22.199160 [debug] [Thread-3 (]: Finished running node model.leads.sv_leads_clean
+[0m23:58:22.204683 [debug] [Thread-2 (]: Began running node model.leads.gd_leads_kpis
+[0m23:58:22.205666 [info ] [Thread-2 (]: 3 of 3 SKIP relation leads.gd_leads_kpis ....................................... [[33mSKIP[0m]
+[0m23:58:22.207897 [debug] [Thread-2 (]: Finished running node model.leads.gd_leads_kpis
+[0m23:58:22.210060 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m23:58:22.211062 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m23:58:22.212058 [debug] [MainThread]: Connection 'list_batista-393221' was properly closed.
+[0m23:58:22.213059 [debug] [MainThread]: Connection 'list_batista-393221_leads' was properly closed.
+[0m23:58:22.213059 [debug] [MainThread]: Connection 'model.leads.br_leads_raw' was properly closed.
+[0m23:58:22.214396 [info ] [MainThread]: 
+[0m23:58:22.216419 [info ] [MainThread]: Finished running 1 incremental model, 2 table models in 0 hours 0 minutes and 2.11 seconds (2.11s).
+[0m23:58:22.217408 [debug] [MainThread]: Command end result
+[0m23:58:22.238853 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m23:58:22.238853 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m23:58:22.255129 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\junio\leads-pipeline\dbt\target\run_results.json
+[0m23:58:22.255898 [info ] [MainThread]: 
+[0m23:58:22.257913 [info ] [MainThread]: [31mCompleted with 1 error, 0 partial successes, and 0 warnings:[0m
+[0m23:58:22.257913 [info ] [MainThread]: 
+[0m23:58:22.257913 [error] [MainThread]: [31mFailure in model br_leads_raw (models\bronze\br_leads_raw.sql)[0m
+[0m23:58:22.257913 [error] [MainThread]:   Database Error in model br_leads_raw (models\bronze\br_leads_raw.sql)
+  Not found: Table batista-393221:leads.br_leads_raw was not found in location US
+  compiled code at target\run\leads\models\bronze\br_leads_raw.sql
+[0m23:58:22.263404 [info ] [MainThread]: 
+[0m23:58:22.264661 [info ] [MainThread]:   compiled code at target\compiled\leads\models\bronze\br_leads_raw.sql
+[0m23:58:22.265747 [info ] [MainThread]: 
+[0m23:58:22.266712 [info ] [MainThread]: Done. PASS=0 WARN=0 ERROR=1 SKIP=2 NO-OP=0 TOTAL=3
+[0m23:58:22.268714 [debug] [MainThread]: Command `dbt run` failed at 23:58:22.268714 after 7.10 seconds
+[0m23:58:22.271142 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EF66425DE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EF03476470>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EF674ECBE0>]}
+[0m23:58:22.271637 [debug] [MainThread]: Flushing usage events
+[0m23:58:23.156944 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m00:00:29.797585 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002326ABA9DE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002326CC531F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002326CC53010>]}
+
+
+============================== 00:00:29.797585 | 930ab84d-ea29-4e94-a076-3d3731f24803 ==============================
+[0m00:00:29.797585 [info ] [MainThread]: Running with dbt=1.11.0-b3
+[0m00:00:29.797585 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'send_anonymous_usage_stats': 'True', 'warn_error': 'None', 'cache_selected_only': 'False', 'target_path': 'None', 'version_check': 'True', 'invocation_command': 'dbt run', 'log_format': 'default', 'use_colors': 'True', 'introspect': 'True', 'debug': 'False', 'log_cache_events': 'False', 'fail_fast': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'False', 'use_experimental_parser': 'False', 'printer_width': '80', 'log_path': 'C:\\Users\\junio\\leads-pipeline\\dbt\\logs', 'indirect_selection': 'eager', 'profiles_dir': 'C:\\Users\\junio\\leads-pipeline\\dbt', 'static_parser': 'True', 'write_json': 'True'}
+[0m00:00:33.221266 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '930ab84d-ea29-4e94-a076-3d3731f24803', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002326AC7D4B0>]}
+[0m00:00:33.285904 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '930ab84d-ea29-4e94-a076-3d3731f24803', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023207CEBCA0>]}
+[0m00:00:33.285904 [info ] [MainThread]: Registered adapter: bigquery=1.10.2
+[0m00:00:33.849629 [debug] [MainThread]: checksum: e63134dccc1251cfb572caf0e4aa952f030c125ee3634f3bf2c0a2e1bb6ae349, vars: {}, profile: , target: , version: 1.11.0b3
+[0m00:00:34.020366 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m00:00:34.020366 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m00:00:34.042023 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.leads.staging
+[0m00:00:34.073154 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '930ab84d-ea29-4e94-a076-3d3731f24803', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002320926D060>]}
+[0m00:00:34.322133 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m00:00:34.324137 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m00:00:34.352937 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '930ab84d-ea29-4e94-a076-3d3731f24803', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000232092838E0>]}
+[0m00:00:34.352937 [info ] [MainThread]: Found 3 models, 1 source, 508 macros
+[0m00:00:34.352937 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '930ab84d-ea29-4e94-a076-3d3731f24803', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023209280BB0>]}
+[0m00:00:34.358984 [info ] [MainThread]: 
+[0m00:00:34.358984 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m00:00:34.358984 [info ] [MainThread]: 
+[0m00:00:34.358984 [debug] [MainThread]: Acquiring new bigquery connection 'master'
+[0m00:00:34.369021 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_batista-393221'
+[0m00:00:34.370017 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m00:00:35.291542 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_batista-393221_leads'
+[0m00:00:35.291542 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m00:00:35.788424 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '930ab84d-ea29-4e94-a076-3d3731f24803', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002326CC58A00>]}
+[0m00:00:35.788424 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m00:00:35.798791 [debug] [Thread-1 (]: Began running node model.leads.br_leads_raw
+[0m00:00:35.800808 [info ] [Thread-1 (]: 1 of 3 START sql table model leads.br_leads_raw ................................ [RUN]
+[0m00:00:35.802326 [debug] [Thread-1 (]: Acquiring new bigquery connection 'model.leads.br_leads_raw'
+[0m00:00:35.802326 [debug] [Thread-1 (]: Began compiling node model.leads.br_leads_raw
+[0m00:00:35.802326 [debug] [Thread-1 (]: Writing injected SQL for node "model.leads.br_leads_raw"
+[0m00:00:35.802326 [debug] [Thread-1 (]: Began executing node model.leads.br_leads_raw
+[0m00:00:35.825039 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m00:00:36.333024 [debug] [Thread-1 (]: Writing runtime sql for node "model.leads.br_leads_raw"
+[0m00:00:36.333024 [debug] [Thread-1 (]: On model.leads.br_leads_raw: /* {"app": "dbt", "dbt_version": "1.11.0b3", "profile_name": "leads", "target_name": "dev", "node_id": "model.leads.br_leads_raw"} */
+
+  
+    
+
+    create or replace table `batista-393221`.`leads`.`br_leads_raw`
+      
+    
+    
+
+    
+    OPTIONS()
+    as (
+      
+
+-- Modelo bronze (lendo dados brutos gerados pelo Dataflow)
+-- Normaliza tipos e garante consistência no esquema
+
+select
+  timestamp(event_ts) as event_ts,
+  cast(lead_id as string) as lead_id,
+  cast(lead_source as string) as lead_source,
+  cast(country as string) as country,
+  cast(age as int64) as age,
+  cast(revenue as float64) as revenue,
+  cast(lead_description as string) as lead_description,
+  cast(converted as bool) as converted,
+  timestamp(ingest_ts) as ingest_ts
+from `batista-393221.leads.br_leads_raw`
+    );
+  
+[0m00:00:36.895980 [debug] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:a5977029-bf6b-4386-b314-601c4f6c9d33&page=queryresults
+[0m00:00:39.431081 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '930ab84d-ea29-4e94-a076-3d3731f24803', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002326C37CE80>]}
+[0m00:00:39.431081 [info ] [Thread-1 (]: 1 of 3 OK created sql table model leads.br_leads_raw ........................... [[32mCREATE TABLE (0.0 rows, 0 processed)[0m in 3.63s]
+[0m00:00:39.431081 [debug] [Thread-1 (]: Finished running node model.leads.br_leads_raw
+[0m00:00:39.431081 [debug] [Thread-3 (]: Began running node model.leads.sv_leads_clean
+[0m00:00:39.431081 [info ] [Thread-3 (]: 2 of 3 START sql incremental model leads.sv_leads_clean ........................ [RUN]
+[0m00:00:39.431081 [debug] [Thread-3 (]: Acquiring new bigquery connection 'model.leads.sv_leads_clean'
+[0m00:00:39.431081 [debug] [Thread-3 (]: Began compiling node model.leads.sv_leads_clean
+[0m00:00:39.446145 [debug] [Thread-3 (]: Writing injected SQL for node "model.leads.sv_leads_clean"
+[0m00:00:39.448227 [debug] [Thread-3 (]: Began executing node model.leads.sv_leads_clean
+[0m00:00:39.483879 [debug] [Thread-3 (]: Writing runtime sql for node "model.leads.sv_leads_clean"
+[0m00:00:39.485746 [debug] [Thread-3 (]: On model.leads.sv_leads_clean: /* {"app": "dbt", "dbt_version": "1.11.0b3", "profile_name": "leads", "target_name": "dev", "node_id": "model.leads.sv_leads_clean"} */
+
+  
+    
+
+    create or replace table `batista-393221`.`leads`.`sv_leads_clean`
+      
+    
+    
+
+    
+    OPTIONS()
+    as (
+      
+
+with base as (
+  select * from `batista-393221`.`leads`.`br_leads_raw`
+)
+select
+  lead_id,
+  event_ts,
+  coalesce(nullif(trim(lower(lead_source)), ''), 'unknown') as lead_source,
+  coalesce(nullif(trim(upper(country)), ''), 'UNKNOWN') as country,
+  case when age between 0 and 120 then age end as age,
+  case when revenue >= 0 then revenue end as revenue,
+  lead_description,
+  converted,
+  ingest_ts
+from base
+
+    );
+  
+[0m00:00:39.486752 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m00:00:40.179995 [debug] [Thread-3 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:438f6a16-61c9-4f25-ad25-50e16381308b&page=queryresults
+[0m00:00:42.340198 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '930ab84d-ea29-4e94-a076-3d3731f24803', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002326CC15D20>]}
+[0m00:00:42.340198 [info ] [Thread-3 (]: 2 of 3 OK created sql incremental model leads.sv_leads_clean ................... [[32mCREATE TABLE (0.0 rows, 0 processed)[0m in 2.91s]
+[0m00:00:42.342208 [debug] [Thread-3 (]: Finished running node model.leads.sv_leads_clean
+[0m00:00:42.342208 [debug] [Thread-2 (]: Began running node model.leads.gd_leads_kpis
+[0m00:00:42.342208 [info ] [Thread-2 (]: 3 of 3 START sql table model leads.gd_leads_kpis ............................... [RUN]
+[0m00:00:42.342208 [debug] [Thread-2 (]: Acquiring new bigquery connection 'model.leads.gd_leads_kpis'
+[0m00:00:42.349172 [debug] [Thread-2 (]: Began compiling node model.leads.gd_leads_kpis
+[0m00:00:42.355768 [debug] [Thread-2 (]: Writing injected SQL for node "model.leads.gd_leads_kpis"
+[0m00:00:42.357765 [debug] [Thread-2 (]: Began executing node model.leads.gd_leads_kpis
+[0m00:00:42.367361 [debug] [Thread-2 (]: Writing runtime sql for node "model.leads.gd_leads_kpis"
+[0m00:00:42.369337 [debug] [Thread-2 (]: On model.leads.gd_leads_kpis: /* {"app": "dbt", "dbt_version": "1.11.0b3", "profile_name": "leads", "target_name": "dev", "node_id": "model.leads.gd_leads_kpis"} */
+
+  
+    
+
+    create or replace table `batista-393221`.`leads`.`gd_leads_kpis`
+      
+    
+    
+
+    
+    OPTIONS()
+    as (
+      
+
+select
+  date_trunc(event_ts, month) as month,
+  country,
+  lead_source,
+  count(*) as leads_total,
+  sum(case when converted then 1 else 0 end) as leads_convertidos,
+  safe_divide(sum(case when converted then 1 else 0 end), count(*)) as taxa_conversao,
+  avg(revenue) as revenue_medio,
+  sum(coalesce(revenue,0)) as revenue_total
+from `batista-393221`.`leads`.`sv_leads_clean`
+group by 1,2,3
+    );
+  
+[0m00:00:42.370874 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m00:00:43.101823 [debug] [Thread-2 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:dcab40f4-2c58-46a6-aa02-3c1b91495d65&page=queryresults
+[0m00:00:45.699088 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '930ab84d-ea29-4e94-a076-3d3731f24803', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023209B71180>]}
+[0m00:00:45.701105 [info ] [Thread-2 (]: 3 of 3 OK created sql table model leads.gd_leads_kpis .......................... [[32mCREATE TABLE (0.0 rows, 0 processed)[0m in 3.36s]
+[0m00:00:45.703089 [debug] [Thread-2 (]: Finished running node model.leads.gd_leads_kpis
+[0m00:00:45.703691 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:00:45.703691 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m00:00:45.703691 [debug] [MainThread]: Connection 'list_batista-393221' was properly closed.
+[0m00:00:45.703691 [debug] [MainThread]: Connection 'list_batista-393221_leads' was properly closed.
+[0m00:00:45.703691 [debug] [MainThread]: Connection 'model.leads.br_leads_raw' was properly closed.
+[0m00:00:45.703691 [debug] [MainThread]: Connection 'model.leads.sv_leads_clean' was properly closed.
+[0m00:00:45.703691 [debug] [MainThread]: Connection 'model.leads.gd_leads_kpis' was properly closed.
+[0m00:00:45.703691 [info ] [MainThread]: 
+[0m00:00:45.703691 [info ] [MainThread]: Finished running 1 incremental model, 2 table models in 0 hours 0 minutes and 11.34 seconds (11.34s).
+[0m00:00:45.713697 [debug] [MainThread]: Command end result
+[0m00:00:45.738657 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m00:00:45.745521 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m00:00:45.752608 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\junio\leads-pipeline\dbt\target\run_results.json
+[0m00:00:45.752608 [info ] [MainThread]: 
+[0m00:00:45.753606 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m00:00:45.755902 [info ] [MainThread]: 
+[0m00:00:45.756906 [info ] [MainThread]: Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=3
+[0m00:00:45.757909 [debug] [MainThread]: Command `dbt run` succeeded at 00:00:45.757909 after 16.06 seconds
+[0m00:00:45.759116 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002326ABA9DE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002326A261390>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000232697EF550>]}
+[0m00:00:45.759116 [debug] [MainThread]: Flushing usage events
+[0m00:00:46.258460 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m00:44:26.128732 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B0E5545D50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B0E75F8E50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B0E75F8C70>]}
+
+
+============================== 00:44:26.133162 | c74ce954-72ae-4fc5-b8c2-9e99b68beded ==============================
+[0m00:44:26.133162 [info ] [MainThread]: Running with dbt=1.11.0-b3
+[0m00:44:26.133162 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'cache_selected_only': 'False', 'target_path': 'None', 'warn_error': 'None', 'invocation_command': 'dbt build', 'log_format': 'default', 'version_check': 'True', 'introspect': 'True', 'debug': 'False', 'printer_width': '80', 'fail_fast': 'False', 'no_print': 'None', 'quiet': 'False', 'use_experimental_parser': 'False', 'empty': 'False', 'log_cache_events': 'False', 'log_path': 'C:\\Users\\junio\\leads-pipeline\\dbt\\logs', 'indirect_selection': 'eager', 'write_json': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'profiles_dir': 'C:\\Users\\junio\\leads-pipeline\\dbt'}
+[0m00:44:30.802661 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'c74ce954-72ae-4fc5-b8c2-9e99b68beded', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B0825ABDF0>]}
+[0m00:44:30.864185 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'c74ce954-72ae-4fc5-b8c2-9e99b68beded', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B0E7527DC0>]}
+[0m00:44:30.864185 [info ] [MainThread]: Registered adapter: bigquery=1.10.2
+[0m00:44:31.491489 [debug] [MainThread]: checksum: e63134dccc1251cfb572caf0e4aa952f030c125ee3634f3bf2c0a2e1bb6ae349, vars: {}, profile: , target: , version: 1.11.0b3
+[0m00:44:31.701461 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m00:44:31.701461 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m00:44:31.703015 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.leads.staging
+[0m00:44:31.736039 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'c74ce954-72ae-4fc5-b8c2-9e99b68beded', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B083BE1B10>]}
+[0m00:44:31.961626 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m00:44:31.976100 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m00:44:32.052094 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'c74ce954-72ae-4fc5-b8c2-9e99b68beded', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B083CFD840>]}
+[0m00:44:32.052094 [info ] [MainThread]: Found 3 models, 1 source, 508 macros
+[0m00:44:32.052094 [info ] [MainThread]: 
+[0m00:44:32.052094 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m00:44:32.052094 [info ] [MainThread]: 
+[0m00:44:32.052094 [debug] [MainThread]: Acquiring new bigquery connection 'master'
+[0m00:44:32.052094 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_batista-393221'
+[0m00:44:32.052094 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m00:44:33.024337 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_batista-393221_leads'
+[0m00:44:33.024337 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m00:44:33.483268 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'c74ce954-72ae-4fc5-b8c2-9e99b68beded', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B083C8AB90>]}
+[0m00:44:33.483268 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m00:44:33.505962 [debug] [Thread-1 (]: Began running node model.leads.br_leads_raw
+[0m00:44:33.507092 [info ] [Thread-1 (]: 1 of 3 START sql table model leads.br_leads_raw ................................ [RUN]
+[0m00:44:33.507092 [debug] [Thread-1 (]: Acquiring new bigquery connection 'model.leads.br_leads_raw'
+[0m00:44:33.507092 [debug] [Thread-1 (]: Began compiling node model.leads.br_leads_raw
+[0m00:44:33.507092 [debug] [Thread-1 (]: Writing injected SQL for node "model.leads.br_leads_raw"
+[0m00:44:33.526331 [debug] [Thread-1 (]: Began executing node model.leads.br_leads_raw
+[0m00:44:33.540332 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m00:44:34.008350 [debug] [Thread-1 (]: Writing runtime sql for node "model.leads.br_leads_raw"
+[0m00:44:34.008350 [debug] [Thread-1 (]: On model.leads.br_leads_raw: /* {"app": "dbt", "dbt_version": "1.11.0b3", "profile_name": "leads", "target_name": "dev", "node_id": "model.leads.br_leads_raw"} */
+
+  
+    
+
+    create or replace table `batista-393221`.`leads`.`br_leads_raw`
+      
+    
+    
+
+    
+    OPTIONS()
+    as (
+      
+
+-- Modelo bronze (lendo dados brutos gerados pelo Dataflow)
+-- Normaliza tipos e garante consistência no esquema
+
+select
+  timestamp(event_ts) as event_ts,
+  cast(lead_id as string) as lead_id,
+  cast(lead_source as string) as lead_source,
+  cast(country as string) as country,
+  cast(age as int64) as age,
+  cast(revenue as float64) as revenue,
+  cast(lead_description as string) as lead_description,
+  cast(converted as bool) as converted,
+  timestamp(ingest_ts) as ingest_ts
+from `batista-393221.leads.br_leads_raw`
+    );
+  
+[0m00:44:34.628761 [debug] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:b25d9a5b-424e-4a1d-a881-34c3c9198c82&page=queryresults
+[0m00:44:36.931826 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'c74ce954-72ae-4fc5-b8c2-9e99b68beded', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B0FD512350>]}
+[0m00:44:36.932856 [info ] [Thread-1 (]: 1 of 3 OK created sql table model leads.br_leads_raw ........................... [[32mCREATE TABLE (0.0 rows, 0 processed)[0m in 3.42s]
+[0m00:44:36.933853 [debug] [Thread-1 (]: Finished running node model.leads.br_leads_raw
+[0m00:44:36.935854 [debug] [Thread-3 (]: Began running node model.leads.sv_leads_clean
+[0m00:44:36.935854 [info ] [Thread-3 (]: 2 of 3 START sql incremental model leads.sv_leads_clean ........................ [RUN]
+[0m00:44:36.936859 [debug] [Thread-3 (]: Acquiring new bigquery connection 'model.leads.sv_leads_clean'
+[0m00:44:36.936859 [debug] [Thread-3 (]: Began compiling node model.leads.sv_leads_clean
+[0m00:44:36.941266 [debug] [Thread-3 (]: Writing injected SQL for node "model.leads.sv_leads_clean"
+[0m00:44:36.941266 [debug] [Thread-3 (]: Began executing node model.leads.sv_leads_clean
+[0m00:44:36.978628 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m00:44:37.443671 [debug] [Thread-3 (]: Writing runtime sql for node "model.leads.sv_leads_clean"
+[0m00:44:37.443671 [debug] [Thread-3 (]: On model.leads.sv_leads_clean: /* {"app": "dbt", "dbt_version": "1.11.0b3", "profile_name": "leads", "target_name": "dev", "node_id": "model.leads.sv_leads_clean"} */
+-- back compat for old kwarg name
+  
+  
+        
+            
+	    
+	    
+            
+        
+    
+
+    
+
+    merge into `batista-393221`.`leads`.`sv_leads_clean` as DBT_INTERNAL_DEST
+        using (
+
+with base as (
+  select * from `batista-393221`.`leads`.`br_leads_raw`
+)
+select
+  lead_id,
+  event_ts,
+  coalesce(nullif(trim(lower(lead_source)), ''), 'unknown') as lead_source,
+  coalesce(nullif(trim(upper(country)), ''), 'UNKNOWN') as country,
+  case when age between 0 and 120 then age end as age,
+  case when revenue >= 0 then revenue end as revenue,
+  lead_description,
+  converted,
+  ingest_ts
+from base
+
+where event_ts > (select ifnull(max(event_ts), timestamp '1970-01-01') from `batista-393221`.`leads`.`sv_leads_clean`)
+
+        ) as DBT_INTERNAL_SOURCE
+        on ((DBT_INTERNAL_SOURCE.lead_id = DBT_INTERNAL_DEST.lead_id))
+
+    
+    when matched then update set
+        `lead_id` = DBT_INTERNAL_SOURCE.`lead_id`,`event_ts` = DBT_INTERNAL_SOURCE.`event_ts`,`lead_source` = DBT_INTERNAL_SOURCE.`lead_source`,`country` = DBT_INTERNAL_SOURCE.`country`,`age` = DBT_INTERNAL_SOURCE.`age`,`revenue` = DBT_INTERNAL_SOURCE.`revenue`,`lead_description` = DBT_INTERNAL_SOURCE.`lead_description`,`converted` = DBT_INTERNAL_SOURCE.`converted`,`ingest_ts` = DBT_INTERNAL_SOURCE.`ingest_ts`
+    
+
+    when not matched then insert
+        (`lead_id`, `event_ts`, `lead_source`, `country`, `age`, `revenue`, `lead_description`, `converted`, `ingest_ts`)
+    values
+        (`lead_id`, `event_ts`, `lead_source`, `country`, `age`, `revenue`, `lead_description`, `converted`, `ingest_ts`)
+
+
+    
+[0m00:44:38.066889 [debug] [Thread-3 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:3f4a68db-950f-4de4-aa4a-409a6fa13572&page=queryresults
+[0m00:44:40.197510 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'c74ce954-72ae-4fc5-b8c2-9e99b68beded', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B08437CFA0>]}
+[0m00:44:40.199310 [info ] [Thread-3 (]: 2 of 3 OK created sql incremental model leads.sv_leads_clean ................... [[32mMERGE (0.0 rows, 0 processed)[0m in 3.26s]
+[0m00:44:40.199310 [debug] [Thread-3 (]: Finished running node model.leads.sv_leads_clean
+[0m00:44:40.200891 [debug] [Thread-2 (]: Began running node model.leads.gd_leads_kpis
+[0m00:44:40.200891 [info ] [Thread-2 (]: 3 of 3 START sql table model leads.gd_leads_kpis ............................... [RUN]
+[0m00:44:40.200891 [debug] [Thread-2 (]: Acquiring new bigquery connection 'model.leads.gd_leads_kpis'
+[0m00:44:40.200891 [debug] [Thread-2 (]: Began compiling node model.leads.gd_leads_kpis
+[0m00:44:40.211474 [debug] [Thread-2 (]: Writing injected SQL for node "model.leads.gd_leads_kpis"
+[0m00:44:40.212966 [debug] [Thread-2 (]: Began executing node model.leads.gd_leads_kpis
+[0m00:44:40.219843 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m00:44:40.945445 [debug] [Thread-2 (]: Writing runtime sql for node "model.leads.gd_leads_kpis"
+[0m00:44:40.947934 [debug] [Thread-2 (]: On model.leads.gd_leads_kpis: /* {"app": "dbt", "dbt_version": "1.11.0b3", "profile_name": "leads", "target_name": "dev", "node_id": "model.leads.gd_leads_kpis"} */
+
+  
+    
+
+    create or replace table `batista-393221`.`leads`.`gd_leads_kpis`
+      
+    
+    
+
+    
+    OPTIONS()
+    as (
+      
+
+select
+  date_trunc(event_ts, month) as month,
+  country,
+  lead_source,
+  count(*) as leads_total,
+  sum(case when converted then 1 else 0 end) as leads_convertidos,
+  safe_divide(sum(case when converted then 1 else 0 end), count(*)) as taxa_conversao,
+  avg(revenue) as revenue_medio,
+  sum(coalesce(revenue,0)) as revenue_total
+from `batista-393221`.`leads`.`sv_leads_clean`
+group by 1,2,3
+    );
+  
+[0m00:44:41.488783 [debug] [Thread-2 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:c6ca72a2-6e13-49a3-8f7d-49fe74abf053&page=queryresults
+[0m00:44:43.867005 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'c74ce954-72ae-4fc5-b8c2-9e99b68beded', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B0847CB9A0>]}
+[0m00:44:43.870042 [info ] [Thread-2 (]: 3 of 3 OK created sql table model leads.gd_leads_kpis .......................... [[32mCREATE TABLE (0.0 rows, 0 processed)[0m in 3.67s]
+[0m00:44:43.871197 [debug] [Thread-2 (]: Finished running node model.leads.gd_leads_kpis
+[0m00:44:43.873687 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:44:43.875124 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m00:44:43.875929 [debug] [MainThread]: Connection 'list_batista-393221' was properly closed.
+[0m00:44:43.876583 [debug] [MainThread]: Connection 'list_batista-393221_leads' was properly closed.
+[0m00:44:43.877477 [debug] [MainThread]: Connection 'model.leads.br_leads_raw' was properly closed.
+[0m00:44:43.877985 [debug] [MainThread]: Connection 'model.leads.sv_leads_clean' was properly closed.
+[0m00:44:43.879327 [debug] [MainThread]: Connection 'model.leads.gd_leads_kpis' was properly closed.
+[0m00:44:43.880373 [info ] [MainThread]: 
+[0m00:44:43.881059 [info ] [MainThread]: Finished running 1 incremental model, 2 table models in 0 hours 0 minutes and 11.83 seconds (11.83s).
+[0m00:44:43.884368 [debug] [MainThread]: Command end result
+[0m00:44:43.922959 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m00:44:43.926852 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m00:44:43.937220 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\junio\leads-pipeline\dbt\target\run_results.json
+[0m00:44:43.938125 [info ] [MainThread]: 
+[0m00:44:43.939643 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m00:44:43.940827 [info ] [MainThread]: 
+[0m00:44:43.942837 [info ] [MainThread]: Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=3
+[0m00:44:43.946775 [debug] [MainThread]: Command `dbt build` succeeded at 00:44:43.945811 after 17.93 seconds
+[0m00:44:43.947375 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B0E5545D50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B0825AB220>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B0E660E5F0>]}
+[0m00:44:43.950410 [debug] [MainThread]: Flushing usage events
+[0m00:44:44.459614 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m00:47:41.129583 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027D71675DB0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027D7275CD30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027D7275CB50>]}
+
+
+============================== 00:47:41.129583 | 9ad66da5-8fb4-473f-b148-514c83c14ab1 ==============================
+[0m00:47:41.129583 [info ] [MainThread]: Running with dbt=1.11.0-b3
+[0m00:47:41.129583 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'profiles_dir': 'C:\\Users\\junio\\leads-pipeline\\dbt', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'cache_selected_only': 'False', 'target_path': 'None', 'version_check': 'True', 'invocation_command': 'dbt run', 'log_format': 'default', 'warn_error': 'None', 'introspect': 'True', 'debug': 'False', 'printer_width': '80', 'fail_fast': 'False', 'no_print': 'None', 'use_experimental_parser': 'False', 'quiet': 'False', 'empty': 'False', 'log_cache_events': 'False', 'indirect_selection': 'eager', 'log_path': 'C:\\Users\\junio\\leads-pipeline\\dbt\\logs', 'write_json': 'True', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])'}
+[0m00:47:45.802063 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '9ad66da5-8fb4-473f-b148-514c83c14ab1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027D0D629630>]}
+[0m00:47:45.879663 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '9ad66da5-8fb4-473f-b148-514c83c14ab1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027D71E5AA10>]}
+[0m00:47:45.879663 [info ] [MainThread]: Registered adapter: bigquery=1.10.2
+[0m00:47:46.480700 [debug] [MainThread]: checksum: e63134dccc1251cfb572caf0e4aa952f030c125ee3634f3bf2c0a2e1bb6ae349, vars: {}, profile: , target: , version: 1.11.0b3
+[0m00:47:46.634189 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m00:47:46.634189 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m00:47:46.649449 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.leads.staging
+[0m00:47:46.684705 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '9ad66da5-8fb4-473f-b148-514c83c14ab1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027D0ED511B0>]}
+[0m00:47:46.964932 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m00:47:46.966928 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m00:47:47.002162 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '9ad66da5-8fb4-473f-b148-514c83c14ab1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027D0ED67400>]}
+[0m00:47:47.003158 [info ] [MainThread]: Found 3 models, 1 source, 508 macros
+[0m00:47:47.004160 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '9ad66da5-8fb4-473f-b148-514c83c14ab1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027D0ED67E50>]}
+[0m00:47:47.006205 [info ] [MainThread]: 
+[0m00:47:47.007207 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m00:47:47.008311 [info ] [MainThread]: 
+[0m00:47:47.009329 [debug] [MainThread]: Acquiring new bigquery connection 'master'
+[0m00:47:47.016329 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_batista-393221'
+[0m00:47:47.017341 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m00:47:47.822432 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_batista-393221_leads'
+[0m00:47:47.823435 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m00:47:48.317532 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '9ad66da5-8fb4-473f-b148-514c83c14ab1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027D6FDA1BA0>]}
+[0m00:47:48.317532 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m00:47:48.317532 [debug] [Thread-1 (]: Began running node model.leads.br_leads_raw
+[0m00:47:48.317532 [info ] [Thread-1 (]: 1 of 3 START sql table model leads.br_leads_raw ................................ [RUN]
+[0m00:47:48.331110 [debug] [Thread-1 (]: Acquiring new bigquery connection 'model.leads.br_leads_raw'
+[0m00:47:48.331110 [debug] [Thread-1 (]: Began compiling node model.leads.br_leads_raw
+[0m00:47:48.333819 [debug] [Thread-1 (]: Writing injected SQL for node "model.leads.br_leads_raw"
+[0m00:47:48.333819 [debug] [Thread-1 (]: Began executing node model.leads.br_leads_raw
+[0m00:47:48.352029 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m00:47:49.067890 [debug] [Thread-1 (]: Writing runtime sql for node "model.leads.br_leads_raw"
+[0m00:47:49.067890 [debug] [Thread-1 (]: On model.leads.br_leads_raw: /* {"app": "dbt", "dbt_version": "1.11.0b3", "profile_name": "leads", "target_name": "dev", "node_id": "model.leads.br_leads_raw"} */
+
+  
+    
+
+    create or replace table `batista-393221`.`leads`.`br_leads_raw`
+      
+    
+    
+
+    
+    OPTIONS()
+    as (
+      
+
+-- Modelo bronze (lendo dados brutos gerados pelo Dataflow)
+-- Normaliza tipos e garante consistência no esquema
+
+select
+  timestamp(event_ts) as event_ts,
+  cast(lead_id as string) as lead_id,
+  cast(lead_source as string) as lead_source,
+  cast(country as string) as country,
+  cast(age as int64) as age,
+  cast(revenue as float64) as revenue,
+  cast(lead_description as string) as lead_description,
+  cast(converted as bool) as converted,
+  timestamp(ingest_ts) as ingest_ts
+from `batista-393221.leads.br_leads_raw`
+    );
+  
+[0m00:47:49.582467 [debug] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:721c7257-9e66-4105-9f77-ddb5db989330&page=queryresults
+[0m00:47:51.819694 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '9ad66da5-8fb4-473f-b148-514c83c14ab1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027D0EB38D00>]}
+[0m00:47:51.819694 [info ] [Thread-1 (]: 1 of 3 OK created sql table model leads.br_leads_raw ........................... [[32mCREATE TABLE (1.0 rows, 0 processed)[0m in 3.49s]
+[0m00:47:51.819694 [debug] [Thread-1 (]: Finished running node model.leads.br_leads_raw
+[0m00:47:51.819694 [debug] [Thread-3 (]: Began running node model.leads.sv_leads_clean
+[0m00:47:51.819694 [info ] [Thread-3 (]: 2 of 3 START sql incremental model leads.sv_leads_clean ........................ [RUN]
+[0m00:47:51.819694 [debug] [Thread-3 (]: Acquiring new bigquery connection 'model.leads.sv_leads_clean'
+[0m00:47:51.819694 [debug] [Thread-3 (]: Began compiling node model.leads.sv_leads_clean
+[0m00:47:51.819694 [debug] [Thread-3 (]: Writing injected SQL for node "model.leads.sv_leads_clean"
+[0m00:47:51.835116 [debug] [Thread-3 (]: Began executing node model.leads.sv_leads_clean
+[0m00:47:51.863843 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m00:47:52.381409 [debug] [Thread-3 (]: Writing runtime sql for node "model.leads.sv_leads_clean"
+[0m00:47:52.381409 [debug] [Thread-3 (]: On model.leads.sv_leads_clean: /* {"app": "dbt", "dbt_version": "1.11.0b3", "profile_name": "leads", "target_name": "dev", "node_id": "model.leads.sv_leads_clean"} */
+-- back compat for old kwarg name
+  
+  
+        
+            
+	    
+	    
+            
+        
+    
+
+    
+
+    merge into `batista-393221`.`leads`.`sv_leads_clean` as DBT_INTERNAL_DEST
+        using (
+
+with base as (
+  select * from `batista-393221`.`leads`.`br_leads_raw`
+)
+select
+  lead_id,
+  event_ts,
+  coalesce(nullif(trim(lower(lead_source)), ''), 'unknown') as lead_source,
+  coalesce(nullif(trim(upper(country)), ''), 'UNKNOWN') as country,
+  case when age between 0 and 120 then age end as age,
+  case when revenue >= 0 then revenue end as revenue,
+  lead_description,
+  converted,
+  ingest_ts
+from base
+
+where event_ts > (select ifnull(max(event_ts), timestamp '1970-01-01') from `batista-393221`.`leads`.`sv_leads_clean`)
+
+        ) as DBT_INTERNAL_SOURCE
+        on ((DBT_INTERNAL_SOURCE.lead_id = DBT_INTERNAL_DEST.lead_id))
+
+    
+    when matched then update set
+        `lead_id` = DBT_INTERNAL_SOURCE.`lead_id`,`event_ts` = DBT_INTERNAL_SOURCE.`event_ts`,`lead_source` = DBT_INTERNAL_SOURCE.`lead_source`,`country` = DBT_INTERNAL_SOURCE.`country`,`age` = DBT_INTERNAL_SOURCE.`age`,`revenue` = DBT_INTERNAL_SOURCE.`revenue`,`lead_description` = DBT_INTERNAL_SOURCE.`lead_description`,`converted` = DBT_INTERNAL_SOURCE.`converted`,`ingest_ts` = DBT_INTERNAL_SOURCE.`ingest_ts`
+    
+
+    when not matched then insert
+        (`lead_id`, `event_ts`, `lead_source`, `country`, `age`, `revenue`, `lead_description`, `converted`, `ingest_ts`)
+    values
+        (`lead_id`, `event_ts`, `lead_source`, `country`, `age`, `revenue`, `lead_description`, `converted`, `ingest_ts`)
+
+
+    
+[0m00:47:52.929629 [debug] [Thread-3 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:618c52b0-58da-4297-b0d5-0644c9478a3d&page=queryresults
+[0m00:47:55.314401 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '9ad66da5-8fb4-473f-b148-514c83c14ab1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027D0EE13250>]}
+[0m00:47:55.314840 [info ] [Thread-3 (]: 2 of 3 OK created sql incremental model leads.sv_leads_clean ................... [[32mMERGE (1.0 rows, 107.0 Bytes processed)[0m in 3.49s]
+[0m00:47:55.314840 [debug] [Thread-3 (]: Finished running node model.leads.sv_leads_clean
+[0m00:47:55.319617 [debug] [Thread-2 (]: Began running node model.leads.gd_leads_kpis
+[0m00:47:55.319617 [info ] [Thread-2 (]: 3 of 3 START sql table model leads.gd_leads_kpis ............................... [RUN]
+[0m00:47:55.319617 [debug] [Thread-2 (]: Acquiring new bigquery connection 'model.leads.gd_leads_kpis'
+[0m00:47:55.323285 [debug] [Thread-2 (]: Began compiling node model.leads.gd_leads_kpis
+[0m00:47:55.329770 [debug] [Thread-2 (]: Writing injected SQL for node "model.leads.gd_leads_kpis"
+[0m00:47:55.331911 [debug] [Thread-2 (]: Began executing node model.leads.gd_leads_kpis
+[0m00:47:55.337066 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m00:47:55.786536 [debug] [Thread-2 (]: Writing runtime sql for node "model.leads.gd_leads_kpis"
+[0m00:47:55.789533 [debug] [Thread-2 (]: On model.leads.gd_leads_kpis: /* {"app": "dbt", "dbt_version": "1.11.0b3", "profile_name": "leads", "target_name": "dev", "node_id": "model.leads.gd_leads_kpis"} */
+
+  
+    
+
+    create or replace table `batista-393221`.`leads`.`gd_leads_kpis`
+      
+    
+    
+
+    
+    OPTIONS()
+    as (
+      
+
+select
+  date_trunc(event_ts, month) as month,
+  country,
+  lead_source,
+  count(*) as leads_total,
+  sum(case when converted then 1 else 0 end) as leads_convertidos,
+  safe_divide(sum(case when converted then 1 else 0 end), count(*)) as taxa_conversao,
+  avg(revenue) as revenue_medio,
+  sum(coalesce(revenue,0)) as revenue_total
+from `batista-393221`.`leads`.`sv_leads_clean`
+group by 1,2,3
+    );
+  
+[0m00:47:56.327211 [debug] [Thread-2 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:5dc17501-eed3-4c90-b930-5ada1180ef07&page=queryresults
+[0m00:47:58.732082 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '9ad66da5-8fb4-473f-b148-514c83c14ab1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027D0F67D0C0>]}
+[0m00:47:58.733072 [info ] [Thread-2 (]: 3 of 3 OK created sql table model leads.gd_leads_kpis .......................... [[32mCREATE TABLE (1.0 rows, 35.0 Bytes processed)[0m in 3.41s]
+[0m00:47:58.734974 [debug] [Thread-2 (]: Finished running node model.leads.gd_leads_kpis
+[0m00:47:58.736972 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:47:58.738271 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m00:47:58.739264 [debug] [MainThread]: Connection 'list_batista-393221' was properly closed.
+[0m00:47:58.740147 [debug] [MainThread]: Connection 'list_batista-393221_leads' was properly closed.
+[0m00:47:58.740147 [debug] [MainThread]: Connection 'model.leads.br_leads_raw' was properly closed.
+[0m00:47:58.740147 [debug] [MainThread]: Connection 'model.leads.sv_leads_clean' was properly closed.
+[0m00:47:58.741258 [debug] [MainThread]: Connection 'model.leads.gd_leads_kpis' was properly closed.
+[0m00:47:58.741258 [info ] [MainThread]: 
+[0m00:47:58.742160 [info ] [MainThread]: Finished running 1 incremental model, 2 table models in 0 hours 0 minutes and 11.73 seconds (11.73s).
+[0m00:47:58.744159 [debug] [MainThread]: Command end result
+[0m00:47:58.768149 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m00:47:58.769491 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m00:47:58.778052 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\junio\leads-pipeline\dbt\target\run_results.json
+[0m00:47:58.780060 [info ] [MainThread]: 
+[0m00:47:58.780060 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m00:47:58.780060 [info ] [MainThread]: 
+[0m00:47:58.780060 [info ] [MainThread]: Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=3
+[0m00:47:58.783733 [debug] [MainThread]: Command `dbt run` succeeded at 00:47:58.783733 after 17.74 seconds
+[0m00:47:58.784789 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027D71675DB0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027D0ED2CE50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027D7176EE60>]}
+[0m00:47:58.784789 [debug] [MainThread]: Flushing usage events
+[0m00:47:59.317107 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m10:01:59.234653 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F7484B5CF0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F74A568B50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F74A568970>]}
+
+
+============================== 10:01:59.234653 | aed896e1-0cae-4ad8-b20e-2978d13d4309 ==============================
+[0m10:01:59.234653 [info ] [MainThread]: Running with dbt=1.11.0-b3
+[0m10:01:59.234653 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True', 'version_check': 'True', 'cache_selected_only': 'False', 'target_path': 'None', 'warn_error': 'None', 'invocation_command': 'dbt debug', 'log_format': 'default', 'use_colors': 'True', 'introspect': 'True', 'debug': 'False', 'log_cache_events': 'False', 'fail_fast': 'False', 'no_print': 'None', 'quiet': 'False', 'use_experimental_parser': 'False', 'empty': 'None', 'printer_width': '80', 'indirect_selection': 'eager', 'log_path': 'C:\\Users\\junio\\leads-pipeline\\dbt\\logs', 'profiles_dir': 'C:\\Users\\junio\\leads-pipeline\\dbt', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'write_json': 'True'}
+[0m10:01:59.256575 [info ] [MainThread]: dbt version: 1.11.0-b3
+[0m10:01:59.256575 [info ] [MainThread]: python version: 3.10.9
+[0m10:01:59.256575 [info ] [MainThread]: python path: C:\Users\junio\leads-pipeline\dataflow\venv310\Scripts\python.exe
+[0m10:01:59.256575 [info ] [MainThread]: os info: Windows-10-10.0.26100-SP0
+[0m10:02:07.516721 [info ] [MainThread]: Using profiles dir at C:\Users\junio\leads-pipeline\dbt
+[0m10:02:07.516721 [info ] [MainThread]: Using profiles.yml file at C:\Users\junio\leads-pipeline\dbt\profiles.yml
+[0m10:02:07.516721 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\junio\leads-pipeline\dbt\dbt_project.yml
+[0m10:02:07.516721 [info ] [MainThread]: adapter type: bigquery
+[0m10:02:07.516721 [info ] [MainThread]: adapter version: 1.10.2
+[0m10:02:07.634074 [info ] [MainThread]: Configuration:
+[0m10:02:07.634074 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m10:02:07.634074 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m10:02:07.634074 [info ] [MainThread]: Required dependencies:
+[0m10:02:07.634074 [debug] [MainThread]: Executing "git --help"
+[0m10:02:07.686007 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--config-env=<name>=<envvar>] <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m10:02:07.690155 [debug] [MainThread]: STDERR: "b''"
+[0m10:02:07.691163 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m10:02:07.691704 [info ] [MainThread]: Connection:
+[0m10:02:07.691704 [info ] [MainThread]:   method: oauth
+[0m10:02:07.693715 [info ] [MainThread]:   database: batista-393221
+[0m10:02:07.693715 [info ] [MainThread]:   execution_project: batista-393221
+[0m10:02:07.693715 [info ] [MainThread]:   schema: leads
+[0m10:02:07.693715 [info ] [MainThread]:   location: US
+[0m10:02:07.693715 [info ] [MainThread]:   priority: None
+[0m10:02:07.693715 [info ] [MainThread]:   maximum_bytes_billed: None
+[0m10:02:07.693715 [info ] [MainThread]:   impersonate_service_account: None
+[0m10:02:07.693715 [info ] [MainThread]:   job_retry_deadline_seconds: None
+[0m10:02:07.693715 [info ] [MainThread]:   job_retries: 1
+[0m10:02:07.699482 [info ] [MainThread]:   job_creation_timeout_seconds: None
+[0m10:02:07.699482 [info ] [MainThread]:   job_execution_timeout_seconds: None
+[0m10:02:07.700479 [info ] [MainThread]:   timeout_seconds: None
+[0m10:02:07.700479 [info ] [MainThread]:   client_id: None
+[0m10:02:07.701479 [info ] [MainThread]:   token_uri: None
+[0m10:02:07.702477 [info ] [MainThread]:   compute_region: None
+[0m10:02:07.702477 [info ] [MainThread]:   dataproc_cluster_name: None
+[0m10:02:07.703994 [info ] [MainThread]:   gcs_bucket: None
+[0m10:02:07.704686 [info ] [MainThread]:   dataproc_batch: None
+[0m10:02:07.706743 [info ] [MainThread]: Registered adapter: bigquery=1.10.2
+[0m10:02:08.499400 [debug] [MainThread]: Acquiring new bigquery connection 'debug'
+[0m10:02:08.500403 [debug] [MainThread]: On debug: select 1 as id
+[0m10:02:08.500403 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m10:02:09.583127 [debug] [MainThread]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:17e581cf-004d-4b01-ba55-be85aca526ca&page=queryresults
+[0m10:02:14.420660 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m10:02:14.420660 [info ] [MainThread]: [32mAll checks passed![0m
+[0m10:02:14.425885 [debug] [MainThread]: Command `dbt debug` succeeded at 10:02:14.425885 after 15.33 seconds
+[0m10:02:14.425885 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m10:02:14.425885 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F7484B5CF0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F74A4FEB00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F749562E30>]}
+[0m10:02:14.425885 [debug] [MainThread]: Flushing usage events
+[0m10:02:14.903826 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m10:02:29.648593 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F034A45D80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F035B28E80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F035B28CA0>]}
+
+
+============================== 10:02:29.664371 | cc9e5acf-63eb-4ce2-8575-4cbdb4467d74 ==============================
+[0m10:02:29.664371 [info ] [MainThread]: Running with dbt=1.11.0-b3
+[0m10:02:29.664371 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'profiles_dir': 'C:\\Users\\junio\\leads-pipeline\\dbt', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'cache_selected_only': 'False', 'target_path': 'None', 'version_check': 'True', 'invocation_command': 'dbt build', 'log_format': 'default', 'warn_error': 'None', 'introspect': 'True', 'debug': 'False', 'printer_width': '80', 'fail_fast': 'False', 'no_print': 'None', 'use_experimental_parser': 'False', 'quiet': 'False', 'empty': 'False', 'log_cache_events': 'False', 'indirect_selection': 'eager', 'log_path': 'C:\\Users\\junio\\leads-pipeline\\dbt\\logs', 'write_json': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True'}
+[0m10:02:33.422905 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'cc9e5acf-63eb-4ce2-8575-4cbdb4467d74', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F034B21060>]}
+[0m10:02:33.499501 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'cc9e5acf-63eb-4ce2-8575-4cbdb4467d74', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F035AE61A0>]}
+[0m10:02:33.500501 [info ] [MainThread]: Registered adapter: bigquery=1.10.2
+[0m10:02:34.009714 [debug] [MainThread]: checksum: e63134dccc1251cfb572caf0e4aa952f030c125ee3634f3bf2c0a2e1bb6ae349, vars: {}, profile: , target: , version: 1.11.0b3
+[0m10:02:37.983354 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m10:02:37.983354 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m10:02:37.993101 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.leads.staging
+[0m10:02:38.028187 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'cc9e5acf-63eb-4ce2-8575-4cbdb4467d74', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F052121210>]}
+[0m10:02:38.261911 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m10:02:38.329924 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m10:02:38.375727 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'cc9e5acf-63eb-4ce2-8575-4cbdb4467d74', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F052104100>]}
+[0m10:02:38.375727 [info ] [MainThread]: Found 3 models, 1 source, 508 macros
+[0m10:02:38.375727 [info ] [MainThread]: 
+[0m10:02:38.375727 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m10:02:38.375727 [info ] [MainThread]: 
+[0m10:02:38.375727 [debug] [MainThread]: Acquiring new bigquery connection 'master'
+[0m10:02:38.383833 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_batista-393221'
+[0m10:02:38.383833 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:02:39.243708 [debug] [ThreadPool]: Acquiring new bigquery connection 'list_batista-393221_leads'
+[0m10:02:39.243708 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:02:39.993381 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'cc9e5acf-63eb-4ce2-8575-4cbdb4467d74', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F050919960>]}
+[0m10:02:39.993381 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m10:02:40.003552 [debug] [Thread-1 (]: Began running node model.leads.br_leads_raw
+[0m10:02:40.007138 [info ] [Thread-1 (]: 1 of 3 START sql table model leads.br_leads_raw ................................ [RUN]
+[0m10:02:40.009146 [debug] [Thread-1 (]: Acquiring new bigquery connection 'model.leads.br_leads_raw'
+[0m10:02:40.009146 [debug] [Thread-1 (]: Began compiling node model.leads.br_leads_raw
+[0m10:02:40.019293 [debug] [Thread-1 (]: Writing injected SQL for node "model.leads.br_leads_raw"
+[0m10:02:40.024896 [debug] [Thread-1 (]: Began executing node model.leads.br_leads_raw
+[0m10:02:40.045715 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m10:02:40.569837 [debug] [Thread-1 (]: Writing runtime sql for node "model.leads.br_leads_raw"
+[0m10:02:40.578024 [debug] [Thread-1 (]: On model.leads.br_leads_raw: /* {"app": "dbt", "dbt_version": "1.11.0b3", "profile_name": "leads", "target_name": "dev", "node_id": "model.leads.br_leads_raw"} */
+
+  
+    
+
+    create or replace table `batista-393221`.`leads`.`br_leads_raw`
+      
+    
+    
+
+    
+    OPTIONS()
+    as (
+      
+
+-- Modelo bronze (lendo dados brutos gerados pelo Dataflow)
+-- Normaliza tipos e garante consistência no esquema
+
+select
+  timestamp(event_ts) as event_ts,
+  cast(lead_id as string) as lead_id,
+  cast(lead_source as string) as lead_source,
+  cast(country as string) as country,
+  cast(age as int64) as age,
+  cast(revenue as float64) as revenue,
+  cast(lead_description as string) as lead_description,
+  cast(converted as bool) as converted,
+  timestamp(ingest_ts) as ingest_ts
+from `batista-393221.leads.br_leads_raw`
+    );
+  
+[0m10:02:41.119812 [debug] [Thread-1 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:baca9d62-0976-4b06-9207-b17c06973cf1&page=queryresults
+[0m10:02:43.376596 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'cc9e5acf-63eb-4ce2-8575-4cbdb4467d74', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F0520890C0>]}
+[0m10:02:43.376596 [info ] [Thread-1 (]: 1 of 3 OK created sql table model leads.br_leads_raw ........................... [[32mCREATE TABLE (2.0 rows, 203.0 Bytes processed)[0m in 3.37s]
+[0m10:02:43.381236 [debug] [Thread-1 (]: Finished running node model.leads.br_leads_raw
+[0m10:02:43.381236 [debug] [Thread-3 (]: Began running node model.leads.sv_leads_clean
+[0m10:02:43.381236 [info ] [Thread-3 (]: 2 of 3 START sql incremental model leads.sv_leads_clean ........................ [RUN]
+[0m10:02:43.386365 [debug] [Thread-3 (]: Acquiring new bigquery connection 'model.leads.sv_leads_clean'
+[0m10:02:43.387362 [debug] [Thread-3 (]: Began compiling node model.leads.sv_leads_clean
+[0m10:02:43.397855 [debug] [Thread-3 (]: Writing injected SQL for node "model.leads.sv_leads_clean"
+[0m10:02:43.403268 [debug] [Thread-3 (]: Began executing node model.leads.sv_leads_clean
+[0m10:02:43.427305 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m10:02:43.949980 [debug] [Thread-3 (]: Writing runtime sql for node "model.leads.sv_leads_clean"
+[0m10:02:43.949980 [debug] [Thread-3 (]: On model.leads.sv_leads_clean: /* {"app": "dbt", "dbt_version": "1.11.0b3", "profile_name": "leads", "target_name": "dev", "node_id": "model.leads.sv_leads_clean"} */
+-- back compat for old kwarg name
+  
+  
+        
+            
+	    
+	    
+            
+        
+    
+
+    
+
+    merge into `batista-393221`.`leads`.`sv_leads_clean` as DBT_INTERNAL_DEST
+        using (
+
+with base as (
+  select * from `batista-393221`.`leads`.`br_leads_raw`
+)
+select
+  lead_id,
+  event_ts,
+  coalesce(nullif(trim(lower(lead_source)), ''), 'unknown') as lead_source,
+  coalesce(nullif(trim(upper(country)), ''), 'UNKNOWN') as country,
+  case when age between 0 and 120 then age end as age,
+  case when revenue >= 0 then revenue end as revenue,
+  lead_description,
+  converted,
+  ingest_ts
+from base
+
+where event_ts > (select ifnull(max(event_ts), timestamp '1970-01-01') from `batista-393221`.`leads`.`sv_leads_clean`)
+
+        ) as DBT_INTERNAL_SOURCE
+        on ((DBT_INTERNAL_SOURCE.lead_id = DBT_INTERNAL_DEST.lead_id))
+
+    
+    when matched then update set
+        `lead_id` = DBT_INTERNAL_SOURCE.`lead_id`,`event_ts` = DBT_INTERNAL_SOURCE.`event_ts`,`lead_source` = DBT_INTERNAL_SOURCE.`lead_source`,`country` = DBT_INTERNAL_SOURCE.`country`,`age` = DBT_INTERNAL_SOURCE.`age`,`revenue` = DBT_INTERNAL_SOURCE.`revenue`,`lead_description` = DBT_INTERNAL_SOURCE.`lead_description`,`converted` = DBT_INTERNAL_SOURCE.`converted`,`ingest_ts` = DBT_INTERNAL_SOURCE.`ingest_ts`
+    
+
+    when not matched then insert
+        (`lead_id`, `event_ts`, `lead_source`, `country`, `age`, `revenue`, `lead_description`, `converted`, `ingest_ts`)
+    values
+        (`lead_id`, `event_ts`, `lead_source`, `country`, `age`, `revenue`, `lead_description`, `converted`, `ingest_ts`)
+
+
+    
+[0m10:02:44.575128 [debug] [Thread-3 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:8715840c-3a6a-4319-b964-2fbe1a2468ee&page=queryresults
+[0m10:02:51.518704 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'cc9e5acf-63eb-4ce2-8575-4cbdb4467d74', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F05214CCA0>]}
+[0m10:02:51.518704 [info ] [Thread-3 (]: 2 of 3 OK created sql incremental model leads.sv_leads_clean ................... [[32mMERGE (0.0 rows, 310.0 Bytes processed)[0m in 8.13s]
+[0m10:02:51.518704 [debug] [Thread-3 (]: Finished running node model.leads.sv_leads_clean
+[0m10:02:51.518704 [debug] [Thread-2 (]: Began running node model.leads.gd_leads_kpis
+[0m10:02:51.518704 [info ] [Thread-2 (]: 3 of 3 START sql table model leads.gd_leads_kpis ............................... [RUN]
+[0m10:02:51.518704 [debug] [Thread-2 (]: Acquiring new bigquery connection 'model.leads.gd_leads_kpis'
+[0m10:02:51.518704 [debug] [Thread-2 (]: Began compiling node model.leads.gd_leads_kpis
+[0m10:02:51.528689 [debug] [Thread-2 (]: Writing injected SQL for node "model.leads.gd_leads_kpis"
+[0m10:02:51.534432 [debug] [Thread-2 (]: Began executing node model.leads.gd_leads_kpis
+[0m10:02:51.538366 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m10:02:52.228852 [debug] [Thread-2 (]: Writing runtime sql for node "model.leads.gd_leads_kpis"
+[0m10:02:52.228852 [debug] [Thread-2 (]: On model.leads.gd_leads_kpis: /* {"app": "dbt", "dbt_version": "1.11.0b3", "profile_name": "leads", "target_name": "dev", "node_id": "model.leads.gd_leads_kpis"} */
+
+  
+    
+
+    create or replace table `batista-393221`.`leads`.`gd_leads_kpis`
+      
+    
+    
+
+    
+    OPTIONS()
+    as (
+      
+
+select
+  date_trunc(event_ts, month) as month,
+  country,
+  lead_source,
+  count(*) as leads_total,
+  sum(case when converted then 1 else 0 end) as leads_convertidos,
+  safe_divide(sum(case when converted then 1 else 0 end), count(*)) as taxa_conversao,
+  avg(revenue) as revenue_medio,
+  sum(coalesce(revenue,0)) as revenue_total
+from `batista-393221`.`leads`.`sv_leads_clean`
+group by 1,2,3
+    );
+  
+[0m10:02:52.879213 [debug] [Thread-2 (]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=batista-393221&j=bq:US:4eded604-cf81-4009-8d80-05feace77315&page=queryresults
+[0m10:02:55.565625 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'cc9e5acf-63eb-4ce2-8575-4cbdb4467d74', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F0520894E0>]}
+[0m10:02:55.566665 [info ] [Thread-2 (]: 3 of 3 OK created sql table model leads.gd_leads_kpis .......................... [[32mCREATE TABLE (1.0 rows, 35.0 Bytes processed)[0m in 4.05s]
+[0m10:02:55.567628 [debug] [Thread-2 (]: Finished running node model.leads.gd_leads_kpis
+[0m10:02:55.570550 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m10:02:55.572564 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m10:02:55.572564 [debug] [MainThread]: Connection 'list_batista-393221' was properly closed.
+[0m10:02:55.572564 [debug] [MainThread]: Connection 'list_batista-393221_leads' was properly closed.
+[0m10:02:55.574582 [debug] [MainThread]: Connection 'model.leads.br_leads_raw' was properly closed.
+[0m10:02:55.574582 [debug] [MainThread]: Connection 'model.leads.sv_leads_clean' was properly closed.
+[0m10:02:55.574582 [debug] [MainThread]: Connection 'model.leads.gd_leads_kpis' was properly closed.
+[0m10:02:55.574582 [info ] [MainThread]: 
+[0m10:02:55.574582 [info ] [MainThread]: Finished running 1 incremental model, 2 table models in 0 hours 0 minutes and 17.20 seconds (17.20s).
+[0m10:02:55.578010 [debug] [MainThread]: Command end result
+[0m10:02:55.603058 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\junio\leads-pipeline\dbt\target\manifest.json
+[0m10:02:55.603058 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\junio\leads-pipeline\dbt\target\semantic_manifest.json
+[0m10:02:55.603058 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\junio\leads-pipeline\dbt\target\run_results.json
+[0m10:02:55.603058 [info ] [MainThread]: 
+[0m10:02:55.603058 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m10:02:55.603058 [info ] [MainThread]: 
+[0m10:02:55.619125 [info ] [MainThread]: Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=3
+[0m10:02:55.619125 [debug] [MainThread]: Command `dbt build` succeeded at 10:02:55.619125 after 26.07 seconds
+[0m10:02:55.619125 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F034A45D80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F0509CC1F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F052108C40>]}
+[0m10:02:55.619125 [debug] [MainThread]: Flushing usage events
+[0m10:02:56.134009 [debug] [MainThread]: An error was encountered while trying to flush usage events

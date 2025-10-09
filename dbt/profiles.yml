@@ -1,0 +1,10 @@
+leads:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: batista-393221
+      dataset: leads
+      threads: 4
+      location: US

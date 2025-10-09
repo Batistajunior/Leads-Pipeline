@@ -1,0 +1,1 @@
+{{ test_not_null(column_name="lead_id", model=get_where_subquery(ref('sv_leads_clean'))) }}

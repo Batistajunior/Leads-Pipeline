@@ -1,0 +1,1 @@
+{{ dbt_utils.test_expression_is_true(column_name="revenue", expression="revenue is null or revenue >= 0", model=get_where_subquery(ref('sv_leads_clean'))) }}

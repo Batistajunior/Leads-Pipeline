@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: gold_leads
+    description: "Camada final de métricas de conversão de leads"
+    columns:
+      - name: country
+        description: "País de origem do lead"
+        tests:
+          - not_null
+
+      - name: conversion_rate
+        description: "Taxa de conversão de leads"
+        tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "conversion_rate >= 0 AND conversion_rate <= 1"
